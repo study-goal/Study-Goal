@@ -113,6 +113,187 @@
     }
     .hero p { max-width: 650px; margin: 16px auto 0; color: #c1c9e6; font-size: clamp(1rem, 2.5vw, 1.13rem); }
     .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+    <!-- सुविचार / भगवद्गीता बॉक्स -->
+<div class="gita-widget" id="gitaWidget" aria-label="दैनिक सुविचार और गीता उपदेश">
+  <div class="gita-header">
+    <span class="gita-title">✨ गीता सार / सुविचार</span>
+    <button class="gita-toggle-btn" id="gitaToggleBtn" onclick="toggleGitaScroll()">
+      ⏸ पॉज़
+    </button>
+  </div>
+
+  <div class="gita-viewport" id="gitaViewport">
+    <div class="gita-track" id="gitaTrack">
+      <!-- JavaScript से सुविचार यहाँ अपने आप जुड़ेंगे -->
+    </div>
+  </div>
+</div>
+
+<style>
+  /* आपकी वेबसाइट की डार्क-गोल्ड थीम के अनुसार डिज़ाइन */
+  .gita-widget {
+    width: 300px;
+    max-width: 100%;
+    background: rgba(18, 22, 48, 0.9);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #f8fafc;
+    /* अगर आप इसे होमपेज पर Top-Right में फिक्स रखना चाहते हैं, तो नीचे की 4 लाइनें अनकमेंट कर दें: */
+    /* position: fixed; */
+    /* top: 80px; */
+    /* right: 20px; */
+    /* z-index: 999; */
+  }
+
+  .gita-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(250, 204, 21, 0.12);
+    border-bottom: 1px solid rgba(250, 204, 21, 0.25);
+  }
+
+  .gita-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #facc15;
+    letter-spacing: 0.4px;
+  }
+
+  .gita-toggle-btn {
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .gita-toggle-btn:hover {
+    opacity: 0.9;
+  }
+
+  .gita-viewport {
+    height: 170px; /* चौकोर/कॉम्पैक्ट ऊँचाई */
+    overflow: hidden;
+    position: relative;
+    padding: 0 14px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+  }
+
+  .gita-track {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: scrollUp 22s linear infinite;
+  }
+
+  /* माउस ले जाने (hover) या पॉज़ बटन दबाने पर स्क्रॉल रुकेगा */
+  .gita-viewport:hover .gita-track,
+  .gita-track.paused {
+    animation-play-state: paused;
+  }
+
+  .gita-item {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid #facc15;
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+
+  .gita-source {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #94a3b8;
+    font-style: italic;
+  }
+
+  @keyframes scrollUp {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
+
+  /* मोबाइल स्क्रीन के लिए */
+  @media (max-width: 600px) {
+    .gita-widget {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // यहाँ आप अपने सुविचार जोड़ या बदल सकते हैं (बाद में इसे Google Sheet से भी जोड़ देंगे)
+  const gitaQuotes = [
+    {
+      text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। यानी कर्म पर तुम्हारा अधिकार है, फल पर नहीं। इसलिए पूरी निष्ठा से पढ़ाई करो।",
+      source: "— श्रीमद्भगवद्गीता (अध्याय 2, श्लोक 47)"
+    },
+    {
+      text: "मन को शांत रखकर किया गया एक घंटे का अध्ययन, अशांत मन से किए गए पाँच घंटों से कहीं बेहतर है।",
+      source: "— जीवन सूत्र"
+    },
+    {
+      text: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। अपना उद्धार स्वयं करो, खुद को कभी कमज़ोर मत समझो।",
+      source: "— श्रीमद्भगवद्गीता (अध्याय 6, श्लोक 5)"
+    },
+    {
+      text: "नियमित अभ्यास और धैर्य से कोई भी कठिन विषय आसान बन सकता है।",
+      source: "— स्टडी टिप्स"
+    }
+  ];
+
+  const track = document.getElementById("gitaTrack");
+  const toggleBtn = document.getElementById("gitaToggleBtn");
+  let isManuallyPaused = false;
+
+  // स्मूथ लूप (बिना झटके के दोबारा शुरू होने) के लिए लिस्ट को 2 बार रेंडर किया जाता है
+  function renderGitaQuotes() {
+    const html = gitaQuotes
+      .map(q => `
+        <div class="gita-item">
+          "${q.text}"
+          <span class="gita-source">${q.source}</span>
+        </div>
+      `)
+      .join("");
+    track.innerHTML = html + html;
+  }
+
+  function toggleGitaScroll() {
+    isManuallyPaused = !isManuallyPaused;
+    track.classList.toggle("paused", isManuallyPaused);
+    toggleBtn.textContent = isManuallyPaused ? "▶ प्ले" : "⏸ पॉज़";
+  }
+
+  // मोबाइल टच पर भी पॉज़/प्ले सपोर्ट
+  const viewport = document.getElementById("gitaViewport");
+  viewport.addEventListener("touchstart", () => {
+    track.classList.add("paused");
+  }, { passive: true });
+  viewport.addEventListener("touchend", () => {
+    if (!isManuallyPaused) {
+      track.classList.remove("paused");
+    }
+  });
+
+  renderGitaQuotes();
+</script>
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 46px; padding: 11px 20px; border-radius: 12px;
