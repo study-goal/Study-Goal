@@ -48,6 +48,105 @@
         linear-gradient(135deg, #080d27 0%, #11143a 55%, #0b102c 100%);
       border-bottom: 1px solid var(--line);
     }
+    /* Top-Right सुविचार / गीता बॉक्स */
+    .gita-widget {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      width: 290px;
+      max-width: calc(100% - 44px);
+      background: rgba(12, 19, 48, 0.94);
+      border: 1px solid rgba(244, 200, 106, 0.35);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      z-index: 10;
+      text-align: left;
+    }
+
+    .gita-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(244, 200, 106, 0.12);
+      border-bottom: 1px solid rgba(244, 200, 106, 0.25);
+    }
+
+    .gita-title {
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .gita-toggle-btn {
+      background: var(--gold);
+      color: #071027;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: .72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .gita-viewport {
+      height: 138px;
+      overflow: hidden;
+      position: relative;
+      padding: 0 12px;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+
+    .gita-track {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: gitaScrollUp 22s linear infinite;
+    }
+
+    .gita-viewport:hover .gita-track,
+    .gita-track.paused {
+      animation-play-state: paused;
+    }
+
+    .gita-item {
+      font-size: .8rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    .gita-source {
+      display: block;
+      margin-top: 4px;
+      font-size: .7rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    @keyframes gitaScrollUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    /* डेस्कटॉप पर बीच के हीरो टेक्स्ट से टकराए नहीं */
+    @media (min-width: 1120px) {
+      .hero { padding-top: 76px; }
+    }
+
+    /* टैबलेट/मोबाइल पर हीरो के नीचे साफ़ दिखें */
+    @media (max-width: 1119px) {
+      .gita-widget {
+        position: static;
+        width: min(520px, 100%);
+        margin: 22px auto 0;
+      }
+    }
     .site-logo-bar {
       position: absolute;
       top: 18px;
@@ -377,7 +476,17 @@
       </span>
       <span class="site-logo-label">Study Goal</span>
     </a>
-
+<div class="gita-widget" id="gitaWidget" aria-label="दैनिक सुविचार और गीता उपदेश">
+      <div class="gita-header">
+        <span class="gita-title">✨ गीता सार / सुविचार</span>
+        <button type="button" class="gita-toggle-btn" id="gitaToggleBtn" onclick="toggleGitaScroll()">
+          ⏸ पॉज़
+        </button>
+      </div>
+      <div class="gita-viewport" id="gitaViewport">
+        <div class="gita-track" id="gitaTrack"></div>
+      </div>
+    </div>
     <div class="hero-inner">
       <span class="eyebrow">Learn • Prepare • Achieve</span>
       <h1>Study Goal</h1>
