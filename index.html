@@ -644,7 +644,11 @@
 
       sgRenderQuestion();
     };
-
+const optText = (q, key) => {
+  if (!key) return "—";
+  const val = q["opt" + key];
+  return val ? `${key}. ${val}` : key;
+};
     function sgUpdateTimer() {
       const el = document.getElementById("sgTimerText");
       if (!el) return;
@@ -768,7 +772,7 @@
         qt.textContent = `${i + 1}. ${q.question}`;
         const ans = document.createElement("div");
         ans.style.cssText = "font-size:.88rem;margin-top:4px;";
-        ans.textContent = `आपका उत्तर: ${picked} | सही उत्तर: ${q.answer}`;
+        ans.textContent = `Aapka uttar: ${optText(q, sgAnswers[i])} | Sahi uttar: ${optText(q, q.answer)}`;
         const exp = document.createElement("div");
         exp.style.cssText = "font-size:.84rem;color:var(--muted);margin-top:4px;";
         exp.textContent = q.explanation || "";
