@@ -3,7 +3,7 @@
 <head>
   <meta name="google-site-verification" content="WsKlJ5FXwGLC4ZL05gg0RDtW7uVdAi2sHuHqBo5Cz-A" />
   <title>Study Goal - Class 10th & 12th Board Notes & PDF</title>
-<meta name="description" content="Study Goal पर पाएँ कक्षा 10वीं और 12वीं बोर्ड परीक्षा के लिए बेस्ट ग्रामर, वोकैबलरी और महत्वपूर्ण विषयों के फ्री पीडीएफ नोट्स।">
+  <meta name="description" content="Study Goal पर पाएँ कक्षा 10वीं और 12वीं बोर्ड परीक्षा के लिए बेस्ट ग्रामर, वोकैबलरी और महत्वपूर्ण विषयों के फ्री पीडीएफ नोट्स।">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d27">
@@ -20,6 +20,7 @@
       --purple: #a879ff;
       --gold: #f4c86a;
       --shadow: 0 18px 50px rgba(0,0,0,.28);
+      --ad-reserve: 96px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -29,24 +30,23 @@
       background: var(--bg);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       line-height: 1.6;
+      padding-bottom: calc(var(--ad-reserve) + 18px);
     }
     a { color: inherit; }
 
-    /* Top-Left Website Logo */
     .hero {
       position: relative;
       min-height: 330px;
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 84px 20px 64px;
+      padding: 84px 20px 54px;
       background:
         radial-gradient(ellipse at 18% 5%, rgba(85,167,255,.22), transparent 42%),
         radial-gradient(ellipse at 85% 15%, rgba(168,121,255,.22), transparent 40%),
         linear-gradient(135deg, #080d27 0%, #11143a 55%, #0b102c 100%);
       border-bottom: 1px solid var(--line);
     }
-    /* Top-Right सुविचार / गीता बॉक्स */
     .gita-widget {
       position: absolute;
       top: 18px;
@@ -61,7 +61,6 @@
       z-index: 10;
       text-align: left;
     }
-
     .gita-header {
       display: flex;
       justify-content: space-between;
@@ -70,161 +69,109 @@
       background: rgba(244, 200, 106, 0.12);
       border-bottom: 1px solid rgba(244, 200, 106, 0.25);
     }
-
-    .gita-title {
-      font-size: .8rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
+    .gita-title { font-size: .8rem; font-weight: 800; color: var(--gold); }
     .gita-toggle-btn {
-      background: var(--gold);
-      color: #071027;
-      border: none;
-      border-radius: 6px;
-      padding: 3px 9px;
-      font-size: .72rem;
-      font-weight: 800;
-      cursor: pointer;
+      background: var(--gold); color: #071027; border: none; border-radius: 6px;
+      padding: 3px 9px; font-size: .72rem; font-weight: 800; cursor: pointer;
     }
-
     .gita-viewport {
-      height: 138px;
-      overflow: hidden;
-      position: relative;
-      padding: 0 12px;
+      height: 138px; overflow: hidden; position: relative; padding: 0 12px;
       mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
     }
-
-    .gita-track {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      animation: gitaScrollUp 22s linear infinite;
-    }
-
-    .gita-viewport:hover .gita-track,
-    .gita-track.paused {
-      animation-play-state: paused;
-    }
-
+    .gita-track { display: flex; flex-direction: column; gap: 10px; animation: gitaScrollUp 22s linear infinite; }
+    .gita-viewport:hover .gita-track, .gita-track.paused { animation-play-state: paused; }
     .gita-item {
-      font-size: .8rem;
-      line-height: 1.45;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid var(--gold);
-      padding: 8px 10px;
-      border-radius: 6px;
+      font-size: .8rem; line-height: 1.45; color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--gold);
+      padding: 8px 10px; border-radius: 6px;
     }
+    .gita-source { display: block; margin-top: 4px; font-size: .7rem; color: var(--muted); font-style: italic; }
+    @keyframes gitaScrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+    @media (min-width: 1120px) { .hero { padding-top: 76px; } }
+    @media (max-width: 1119px) { .gita-widget { position: static; width: min(520px, 100%); margin: 22px auto 0; } }
 
-    .gita-source {
-      display: block;
-      margin-top: 4px;
-      font-size: .7rem;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    @keyframes gitaScrollUp {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
-    }
-
-    /* डेस्कटॉप पर बीच के हीरो टेक्स्ट से टकराए नहीं */
-    @media (min-width: 1120px) {
-      .hero { padding-top: 76px; }
-    }
-
-    /* टैबलेट/मोबाइल पर हीरो के नीचे साफ़ दिखें */
-    @media (max-width: 1119px) {
-      .gita-widget {
-        position: static;
-        width: min(520px, 100%);
-        margin: 22px auto 0;
-      }
-    }
     .site-logo-bar {
-      position: absolute;
-      top: 18px;
-      left: 22px;
-      z-index: 10;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
+      position: absolute; top: 18px; left: 22px; z-index: 10;
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
     }
     .site-logo-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(244,200,106,.38);
+      width: 48px; height: 48px; border-radius: 13px; overflow: hidden;
+      display: grid; place-items: center; border: 1px solid rgba(244,200,106,.38);
       background: linear-gradient(135deg, rgba(21,31,71,.95), rgba(11,16,44,.95));
       box-shadow: 0 8px 22px rgba(0,0,0,.32);
     }
-    .site-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .site-logo-fallback {
-      color: var(--gold);
-      font-weight: 850;
-      font-size: 1rem;
-      letter-spacing: .04em;
-    }
-    .site-logo-label {
-      font-weight: 800;
-      font-size: .95rem;
-      color: #e9eeff;
-      letter-spacing: -.01em;
-    }
+    .site-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .site-logo-fallback { color: var(--gold); font-weight: 850; font-size: 1rem; letter-spacing: .04em; }
+    .site-logo-label { font-weight: 800; font-size: .95rem; color: #e9eeff; }
 
-    .hero-inner { width: min(820px, 100%); }
+    .hero-inner { width: min(860px, 100%); }
     .eyebrow {
-      display: inline-block;
-      padding: 6px 13px;
-      border: 1px solid rgba(244,200,106,.35);
-      border-radius: 999px;
-      color: var(--gold);
-      background: rgba(244,200,106,.07);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
+      display: inline-block; padding: 6px 13px; border: 1px solid rgba(244,200,106,.35);
+      border-radius: 999px; color: var(--gold); background: rgba(244,200,106,.07);
+      font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
     }
     h1 {
-      margin: 17px 0 8px;
-      font-size: clamp(2.7rem, 8vw, 5rem);
-      line-height: 1.05;
-      letter-spacing: -.055em;
+      margin: 17px 0 8px; font-size: clamp(2.7rem, 8vw, 5rem); line-height: 1.05; letter-spacing: -.055em;
       background: linear-gradient(90deg, #fff 10%, #9fcaff 52%, #d4b5ff 90%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero p { max-width: 650px; margin: 16px auto 0; color: #c1c9e6; font-size: clamp(1rem, 2.5vw, 1.13rem); }
-    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-height: 46px; padding: 11px 20px; border-radius: 12px;
-      border: 1px solid transparent; text-decoration: none; font-weight: 750;
-      transition: transform .2s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
+      min-height: 46px; padding: 11px 20px; border-radius: 12px; border: 1px solid transparent;
+      text-decoration: none; font-weight: 750; transition: transform .2s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
       cursor: pointer; font-family: inherit; font-size: .95rem;
     }
-    .btn:hover { transform: translateY(-3px); }
+    .btn:hover { transform: translateY(-2px); }
     .btn-primary { color: #071027; background: linear-gradient(100deg, var(--gold), #ffe3a0); box-shadow: 0 8px 25px rgba(244,200,106,.17); }
-    .btn-primary:hover { background: linear-gradient(100deg, #ffe5a3, #f2b93f); box-shadow: 0 12px 30px rgba(244,200,106,.28); }
     .btn-secondary { color: #e7edff; border-color: rgba(150,178,255,.32); background: rgba(255,255,255,.04); }
-    .btn-secondary:hover { background: rgba(85,167,255,.14); border-color: var(--blue); }
     .btn-sm { min-height: 38px; padding: 7px 14px; font-size: .84rem; border-radius: 10px; }
 
+    /* Center Compact Pill Bar (~2% smaller, future-ready) */
+    .sg-pill-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin: 22px auto 0; padding: 8px 12px; max-width: 820px;
+      border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--line);
+    }
+    .sg-pill {
+      padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 750;
+      color: #eef2ff; background: rgba(255,255,255,.06); border: 1px solid var(--line);
+      cursor: pointer; white-space: nowrap; transition: transform .15s ease, outline .15s ease;
+    }
+    .sg-pill:hover { transform: translateY(-1px); }
+    .sg-pill[data-sg-view="ncert"] { border-color: #3b82f6; background: rgba(29,78,216,.24); }
+    .sg-pill[data-sg-view="mpboard"] { border-color: #06b6d4; background: rgba(14,116,144,.24); }
+    .sg-pill[data-sg-view="pyq"] { border-color: #f59e0b; background: rgba(180,83,9,.24); }
+    .sg-pill[data-sg-view="notes"] { border-color: var(--gold); background: rgba(244,200,106,.18); }
+    .sg-pill.active { outline: 2px solid var(--gold); }
+
     main { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+
+    /* Inline Quiz & PYQ Sections (AdSense-safe) */
+    .sg-inline-section {
+      display: none; margin-top: 32px; padding: 24px; border-radius: 19px;
+      border: 1px solid var(--line); background: linear-gradient(145deg, rgba(21,31,71,.96), rgba(12,19,48,.98));
+      box-shadow: var(--shadow);
+    }
+    .sg-inline-section.active { display: block; }
+    .sg-grid-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 14px 0; }
+    .sg-grid-controls input, .sg-grid-controls select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: #080d27; color: #fff; font: inherit;
+    }
+    .sg-q-card { background: rgba(8,13,39,.72); border: 1px solid var(--line); border-radius: 15px; padding: 18px; margin-top: 12px; }
+    .sg-opt-btn {
+      display: block; width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px;
+      border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04);
+      color: var(--text); cursor: pointer; font: inherit;
+    }
+    .sg-opt-btn.selected { border-color: var(--gold); background: rgba(244,200,106,.16); }
+    .sg-pyq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+    .sg-pyq-card { background: rgba(8,13,39,.72); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .sg-pyq-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 9px; background: #050817; margin-top: 6px; }
+
     .products-section { padding: 58px 0 64px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 25px; flex-wrap: wrap; }
     .section-heading h2 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.25rem); letter-spacing: -.035em; }
@@ -239,15 +186,11 @@
     .product-card:hover { transform: translateY(-5px); border-color: rgba(85,167,255,.52); }
     .product-image {
       height: 205px; position: relative; display: grid; place-items: center; overflow: hidden;
-      background:
-        radial-gradient(circle at 25% 25%, rgba(85,167,255,.35), transparent 34%),
-        radial-gradient(circle at 80% 80%, rgba(168,121,255,.32), transparent 38%),
-        linear-gradient(135deg, #1c2b61, #151333);
+      background: radial-gradient(circle at 25% 25%, rgba(85,167,255,.35), transparent 34%), radial-gradient(circle at 80% 80%, rgba(168,121,255,.32), transparent 38%), linear-gradient(135deg, #1c2b61, #151333);
     }
     .product-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .image-placeholder { text-align: center; color: #dce7ff; padding: 18px; }
-    .image-placeholder .pdf-icon { font-size: 2.8rem; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.25)); }
-    .image-placeholder span:last-child { font-size: .8rem; color: #b8c8f1; letter-spacing: .12em; font-weight: 800; }
+    .image-placeholder .pdf-icon { font-size: 2.8rem; display: block; }
     .product-content { padding: 20px; }
     .product-title { margin: 0 0 7px; font-size: 1.23rem; line-height: 1.3; }
     .product-description { margin: 0 0 15px; color: var(--muted); font-size: .94rem; min-height: 48px; }
@@ -256,161 +199,44 @@
     .product-price { color: var(--gold); font-size: 1.25rem; font-weight: 850; white-space: nowrap; }
     .tag {
       display: inline-flex; padding: 5px 10px; margin-bottom: 17px; border-radius: 999px;
-      color: #c9b4ff; background: rgba(168,121,255,.12); border: 1px solid rgba(168,121,255,.25);
-      font-size: .76rem; font-weight: 750;
+      color: #c9b4ff; background: rgba(168,121,255,.12); border: 1px solid rgba(168,121,255,.25); font-size: .76rem; font-weight: 750;
     }
     .buy-btn { width: 100%; }
     .empty-state { grid-column: 1 / -1; padding: 35px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; }
 
-    /* Moving Customer Reviews Section */
     .reviews-section { padding: 10px 0 64px; }
     .reviews-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .reviews-summary-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 7px 13px; border-radius: 999px;
-      border: 1px solid rgba(244,200,106,.3);
-      background: rgba(244,200,106,.07);
-      color: var(--gold); font-size: .85rem; font-weight: 750;
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
+      border: 1px solid rgba(244,200,106,.3); background: rgba(244,200,106,.07); color: var(--gold); font-size: .85rem; font-weight: 750;
     }
     .review-marquee-shell {
-      position: relative;
-      height: 390px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 19px;
-      background: linear-gradient(145deg, rgba(21,31,71,.78), rgba(12,19,48,.88));
-      box-shadow: var(--shadow);
-      padding: 16px;
+      position: relative; height: 390px; overflow: hidden; border: 1px solid var(--line); border-radius: 19px;
+      background: linear-gradient(145deg, rgba(21,31,71,.78), rgba(12,19,48,.88)); box-shadow: var(--shadow); padding: 16px;
     }
-    .review-marquee-shell::before,
-    .review-marquee-shell::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 28px;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .review-marquee-shell::before {
-      top: 0;
-      background: linear-gradient(to bottom, rgba(13,20,50,.96), transparent);
-    }
-    .review-marquee-shell::after {
-      bottom: 0;
-      background: linear-gradient(to top, rgba(13,20,50,.96), transparent);
-    }
-    .review-track {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      will-change: transform;
-    }
-    .review-track.scrolling {
-      animation: reviewScrollUp var(--scroll-duration, 34s) linear infinite;
-    }
-    .review-marquee-shell:hover .review-track.scrolling,
-    .review-marquee-shell:focus-within .review-track.scrolling,
-    .review-track.paused {
-      animation-play-state: paused;
-    }
-    @keyframes reviewScrollUp {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
-    }
-    .review-card {
-      padding: 16px 18px;
-      border: 1px solid rgba(157,174,255,.16);
-      border-radius: 15px;
-      background: rgba(8,13,39,.72);
-    }
-    .review-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
+    .review-track { display: flex; flex-direction: column; gap: 14px; }
+    .review-track.scrolling { animation: reviewScrollUp var(--scroll-duration, 34s) linear infinite; }
+    .review-marquee-shell:hover .review-track.scrolling, .review-track.paused { animation-play-state: paused; }
+    @keyframes reviewScrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+    .review-card { padding: 16px 18px; border: 1px solid rgba(157,174,255,.16); border-radius: 15px; background: rgba(8,13,39,.72); }
+    .review-card-top, .review-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .review-author-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .review-author { font-weight: 750; color: #f4f6ff; font-size: .96rem; }
     .verified-buyer-pill {
-      font-size: .72rem; font-weight: 750; color: #9fcaff;
-      background: rgba(85,167,255,.12); border: 1px solid rgba(85,167,255,.28);
-      padding: 2px 8px; border-radius: 999px;
+      font-size: .72rem; font-weight: 750; color: #9fcaff; background: rgba(85,167,255,.12);
+      border: 1px solid rgba(85,167,255,.28); padding: 2px 8px; border-radius: 999px;
     }
-    .review-date { color: var(--muted); font-size: .8rem; }
-    .review-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
+    .review-date, .review-product-tag { color: var(--muted); font-size: .8rem; }
     .review-stars { color: var(--gold); letter-spacing: .08em; font-size: .98rem; }
-    .review-product-tag { color: #c9b4ff; font-size: .8rem; font-weight: 650; }
-    .review-comment {
-      margin: 0;
-      color: #d6def7;
-      font-size: .92rem;
-      line-height: 1.55;
-      display: -webkit-box;
-      -webkit-line-clamp: 6;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      word-break: break-word;
-    }
-    .reviews-empty {
-      height: 100%;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: var(--muted);
-      padding: 24px;
-    }
+    .review-comment { margin: 8px 0 0; color: #d6def7; font-size: .92rem; line-height: 1.55; word-break: break-word; }
+    .reviews-empty { height: 100%; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 24px; }
 
-    /* Interactive Star Picker inside Modal */
-    .star-picker {
-      display: flex;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .star-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #080d27;
-      color: #6f7ba3;
-      font-size: 1.35rem;
-      cursor: pointer;
-      transition: border-color .15s ease, color .15s ease, transform .15s ease;
-    }
-    .star-btn.active {
-      color: var(--gold);
-      border-color: rgba(244,200,106,.55);
-      background: rgba(244,200,106,.1);
-    }
-    .star-btn:hover { transform: translateY(-2px); }
-    .checkout-panel select,
-    .checkout-panel textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #080d27;
-      color: #fff;
-      font: inherit;
-    }
+    .star-picker { display: flex; gap: 8px; margin-top: 6px; }
+    .star-btn { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: #080d27; color: #6f7ba3; font-size: 1.35rem; cursor: pointer; }
+    .star-btn.active { color: var(--gold); border-color: rgba(244,200,106,.55); background: rgba(244,200,106,.1); }
+    .checkout-panel select, .checkout-panel textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #080d27; color: #fff; font: inherit; }
     .checkout-panel textarea { resize: vertical; min-height: 92px; }
-    .field-hint {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 4px;
-      font-size: .78rem;
-      color: var(--muted);
-    }
+    .field-hint { display: flex; justify-content: space-between; margin-top: 4px; font-size: .78rem; color: var(--muted); }
 
     .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 0 65px; }
     .trust-item { padding: 17px; text-align: center; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); color: #c5cdeb; font-size: .9rem; }
@@ -418,68 +244,49 @@
     footer { background: var(--bg-deep); border-top: 1px solid rgba(157,174,255,.15); padding: 48px 18px 22px; }
     .footer-inner { width: min(1050px, 100%); margin: 0 auto; }
     .footer-brand { text-align: center; margin-bottom: 32px; }
-    .footer-brand h2 { margin: 0; font-size: 1.6rem; }
-    .footer-brand p { color: var(--muted); margin: 5px 0 0; font-size: .9rem; }
     .legal-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
     .legal-card { padding: 18px; border: 1px solid rgba(157,174,255,.14); border-radius: 14px; background: rgba(255,255,255,.025); }
     .legal-card h3 { margin: 0 0 8px; color: var(--gold); font-size: 1rem; }
     .legal-card p { margin: 0; color: #aeb8d7; font-size: .88rem; white-space: pre-line; }
     .contact-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 12px; }
-    .contact-links a { color: #c8d8ff; text-decoration: none; }
-    .contact-links a:hover { color: var(--gold); }
     .copyright { margin: 30px 0 0; padding-top: 17px; border-top: 1px solid rgba(157,174,255,.12); text-align: center; color: #7f8bad; font-size: .8rem; }
 
     .checkout-backdrop { position: fixed; inset: 0; z-index: 9999; display: none; place-items: center; padding: 18px; background: rgba(2,5,18,.78); backdrop-filter: blur(8px); overflow-y: auto; }
     .checkout-backdrop.open { display: grid; }
     .checkout-panel { width: min(450px,100%); padding: 24px; border: 1px solid rgba(157,174,255,.25); border-radius: 18px; background: #111a3b; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
     .checkout-panel h3 { margin: 0 0 6px; color: var(--gold); }
-    .checkout-panel p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
     .checkout-panel label { display:block; margin: 12px 0 5px; color:#dce5ff; font-size:.88rem; }
     .checkout-panel input { width:100%; padding:12px 13px; border:1px solid var(--line); border-radius:10px; background:#080d27; color:#fff; font:inherit; }
     .checkout-actions { display:flex; gap:10px; margin-top:18px; }
     .checkout-actions .btn { flex:1; }
     .checkout-message { min-height:22px; margin-top:12px; color:var(--gold); font-size:.88rem; }
-    .buy-btn:disabled { opacity:.65; cursor:wait; transform:none; }
+
+    .sg-ad-reserve {
+      position: fixed; left: 0; right: 0; bottom: 0; min-height: var(--ad-reserve);
+      background: rgba(5, 8, 23, 0.96); border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .78rem; z-index: 900;
+    }
 
     @media (max-width: 680px) {
-      .hero { min-height: 300px; padding: 78px 18px 54px; }
+      .hero { min-height: 300px; padding: 78px 18px 46px; }
       .site-logo-bar { top: 14px; left: 14px; }
       .site-logo-box { width: 40px; height: 40px; border-radius: 10px; }
-      .site-logo-label { font-size: .88rem; }
       main { width: min(100% - 28px, 540px); }
-      .products-section { padding: 43px 0 48px; }
-      .section-heading { display: block; }
-      .reviews-controls { margin-top: 12px; }
-      .product-grid { grid-template-columns: 1fr; gap: 17px; }
-      .product-image { height: 190px; }
-      .product-description { min-height: 0; }
-      .review-marquee-shell { height: 360px; padding: 12px; }
-      .trust-strip { grid-template-columns: 1fr; padding-bottom: 45px; }
-      .legal-grid { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-      .review-track.scrolling { animation: none !important; }
-      .review-marquee-shell { overflow-y: auto; }
+      .sg-pill-bar { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+      .product-grid, .trust-strip, .legal-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- ===================== PART 1: WEBSITE HEADER ===================== -->
   <header class="hero">
-    <!-- Top-Left Website Logo Placeholder -->
     <a class="site-logo-bar" href="#" aria-label="Study Goal Home">
-      <span class="site-logo-box" id="siteLogoBox">
-        <span class="site-logo-fallback">SG</span>
-      </span>
+      <span class="site-logo-box" id="siteLogoBox"><span class="site-logo-fallback">SG</span></span>
       <span class="site-logo-label">Study Goal</span>
     </a>
-<div class="gita-widget" id="gitaWidget" aria-label="दैनिक सुविचार और गीता उपदेश">
+    <div class="gita-widget" id="gitaWidget" aria-label="दैनिक सुविचार और गीता उपदेश">
       <div class="gita-header">
         <span class="gita-title">✨ गीता सार / सुविचार</span>
-        <button type="button" class="gita-toggle-btn" id="gitaToggleBtn" onclick="toggleGitaScroll()">
-          ⏸ पॉज़
-        </button>
+        <button type="button" class="gita-toggle-btn" id="gitaToggleBtn" onclick="toggleGitaScroll()">⏸ पॉज़</button>
       </div>
       <div class="gita-viewport" id="gitaViewport">
         <div class="gita-track" id="gitaTrack"></div>
@@ -490,15 +297,66 @@
       <h1>Study Goal</h1>
       <p>"Boost your learning efficiency with our comprehensive collection of digital PDF notes designed for your academic success".</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#pdf-notes">Explore PDF Notes</a>
+        <a class="btn btn-primary" href="#pdf-notes" onclick="sgSwitchView('notes')">Explore PDF Notes</a>
         <a class="btn btn-secondary" href="#student-reviews">Student Reviews</a>
-        <a class="btn btn-secondary" href="#contact-us">Contact Us</a> 
+        <a class="btn btn-secondary" href="#contact-us">Contact Us</a>
       </div>
+      <nav class="sg-pill-bar" aria-label="Study Sections">
+        <button type="button" class="sg-pill active" data-sg-view="notes" onclick="sgSwitchView('notes')">PDF Notes</button>
+        <button type="button" class="sg-pill" data-sg-view="ncert" onclick="sgSwitchView('ncert')">NCERT Quiz (6–12)</button>
+        <button type="button" class="sg-pill" data-sg-view="mpboard" onclick="sgSwitchView('mpboard')">MP Board Quiz</button>
+        <button type="button" class="sg-pill" data-sg-view="pyq" onclick="sgSwitchView('pyq')">Previous Papers</button>
+        <button type="button" class="sg-pill" data-sg-view="notes" onclick="sgResetHome()">Home / Reset</button>
+      </nav>
     </div>
   </header>
 
   <main>
-    <!-- ===================== PART 2: PDF PRODUCTS (LIVE FROM D1) ===================== -->
+    <!-- Inline Quiz Section -->
+    <section class="sg-inline-section" id="sgQuizSection" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">Interactive Practice</div>
+          <h2 id="sgQuizHeading">NCERT Quiz</h2>
+          <p>नाम लिखें, कक्षा/विषय/अध्याय चुनें और सेट-आधारित टेस्ट दें।</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="sgSwitchView('notes')">PDF Notes पर लौटें</button>
+      </div>
+      <div class="sg-grid-controls">
+        <input id="sgStudentName" type="text" placeholder="अपना पूरा नाम लिखें *" maxlength="80" />
+        <select id="sgClassSelect">
+          <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
+          <option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
+        </select>
+        <select id="sgSubjectSelect"><option value="">सभी विषय</option></select>
+        <select id="sgChapterSelect"><option value="">सभी अध्याय</option></select>
+        <select id="sgSetSize"><option value="10">Set: 10 प्रश्न</option><option value="20">Set: 20 प्रश्न</option></select>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" onclick="sgStartQuiz()">टेस्ट शुरू करें</button>
+        <span id="sgQuizStatus" style="color:var(--muted);font-size:.88rem"></span>
+      </div>
+      <div id="sgQuizStage"></div>
+    </section>
+
+    <!-- Inline Previous Year Papers Section -->
+    <section class="sg-inline-section" id="sgPyqSection" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">Archive Viewer</div>
+          <h2>Previous Year Papers</h2>
+          <p>त्रैमासिक, अर्धवार्षिक और वार्षिक पेपर देखें।</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="sgSwitchView('notes')">PDF Notes पर लौटें</button>
+      </div>
+      <div class="sg-grid-controls">
+        <select id="sgPyqClass"><option value="">सभी कक्षाएँ</option></select>
+        <select id="sgPyqYear"><option value="">सभी वर्ष</option></select>
+        <select id="sgPyqSubject"><option value="">सभी विषय</option></select>
+      </div>
+      <div id="sgPyqStage" class="sg-pyq-grid"></div>
+    </section>
+
     <section class="products-section" id="pdf-notes">
       <div class="section-heading">
         <div>
@@ -512,7 +370,6 @@
       </div>
     </section>
 
-    <!-- ===================== PART 2B: MOVING CUSTOMER REVIEWS ===================== -->
     <section class="reviews-section" id="student-reviews" aria-labelledby="reviewsHeading">
       <div class="section-heading">
         <div>
@@ -526,8 +383,7 @@
           <button type="button" class="btn btn-primary btn-sm" id="openReviewModal">Write a Review</button>
         </div>
       </div>
-
-      <div class="review-marquee-shell" id="reviewMarqueeShell" aria-label="Customer reviews scrolling list">
+      <div class="review-marquee-shell" id="reviewMarqueeShell">
         <div class="reviews-empty" id="reviewsEmptyState">रिव्यू लोड हो रहे हैं…</div>
         <div class="review-track" id="reviewTrack" hidden></div>
       </div>
@@ -540,141 +396,61 @@
     </section>
   </main>
 
-  <!-- ===================== PART 3: FOOTER & LEGAL ===================== -->
   <footer>
     <div class="footer-inner">
-      <div class="footer-brand">
-        <h2>Study Goal</h2>
-        <p>Study smarter. Move forward.</p>
-      </div>
-
+      <div class="footer-brand"><h2>Study Goal</h2><p>Study smarter. Move forward.</p></div>
       <div class="legal-grid">
-        <section class="legal-card" id="terms">
-          <h3>Terms & Conditions</h3>
-          <p>Welcome to Study Goal. By accessing this website and purchasing our digital study materials, you agree to the following terms:
-
-Lawful Use: You agree to use this website strictly for personal, educational, and lawful purposes. Any attempt to disrupt the website, bypass security, or place fraudulent orders is strictly prohibited.
-
-Intellectual Property & Copyright: All PDF notes, study materials, text, graphics, and website design are the exclusive intellectual property of Study Goal. Purchased PDFs are strictly for personal study use only. Copying, reselling, sharing on Telegram/WhatsApp, or redistributing our content without written permission is prohibited and may lead to legal action.
-
-Digital Delivery & Download Link: Upon successful payment via Razorpay, a secure download link is generated immediately. This link is valid for 15 minutes and for a single download only. Customers are advised to download and save the PDF file to their device immediately.
-
-Pricing & Content Updates: All prices are listed in Indian Rupees (INR). Study Goal reserves the right to update study materials, modify prices, or discontinue any product at any time without prior notice.
-
-User Reviews: Only verified buyers may submit product reviews. Study Goal reserves the right to remove any review containing abusive language, spam, or misleading claims.
-
-Governing Law: These terms are governed by the laws of India, with jurisdiction in Madhya Pradesh.</p>
-        </section>
-        <section class="legal-card" id="privacy-policy">
-          <h3>Privacy Policy</h3>
-          <p>At Study Goal, we respect your privacy and are committed to protecting your personal information. This policy explains how we collect, use, and safeguard your data:
-
-Information We Collect: When you place an order, we collect your Name and Mobile Number (Email is optional) to process your order, verify purchases, and provide customer support. Basic technical request data (such as IP-based rate limiting) is used strictly to prevent spam and protect website security.
-
-Payment Security (Razorpay): All payments are processed securely through Razorpay Checkout. Study Goal never collects, views, or stores your Debit/Credit Card numbers, CVV, UPI PIN, bank details, or OTP on our servers.
-
-How We Use Your Data: Your details are used solely to complete your digital PDF purchase, confirm payment status, verify buyer eligibility for reviews, and resolve technical download issues. We never sell, rent, or share your personal data with third parties for marketing.
-
-Public Reviews: If you submit a product review, only your Name, Star Rating, Date, and Review Comment are displayed publicly on the website. Your mobile number and email remain strictly private.
-
-Data Security & Contact: Order and download records are stored securely on protected servers. For any privacy-related queries, please reach out to us via the Contact Us section.</p>
-        </section>
-        <section class="legal-card" id="refund-policy">
-          <h3>Refund Policy</h3>
-          <p>At Study Goal, we deal exclusively in digital products (downloadable PDF study notes). Please read our refund and delivery policy carefully before making a purchase:
-
-No Refunds or Cancellations (Final Sale): Due to the immediate, intangible, and non-returnable nature of digital PDF downloads, all sales are final. Once a payment is completed and the download link is generated, no refunds, returns, or cancellations will be issued under any circumstances.
-
-Review Product Details First: Customers are advised to carefully verify the class, subject, title, and description of the PDF notes before proceeding to payment.
-
-Technical Error & Non-Delivery Support: In the rare event that your payment is deducted but you do not receive your PDF due to an internet interruption, redirect issue, or technical error, please contact us via the Contact Us section with your Registered Mobile Number and Razorpay Payment ID / Order Number. After verification, we will deliver your PDF file within 24 to 48 working hours.
-
-Failed or Duplicate Transactions: If a transaction fails and money is debited, it is automatically refunded by your bank or Razorpay within 5–7 business days. In case of an accidental duplicate payment for the same order, the extra amount will be refunded to the original payment method upon verification.</p>
-        </section>
-        <section class="legal-card" id="contact-us">
-          <h3>Contact Us</h3>
-          <p>For any assistance regarding PDF study notes, orders, or payment/download issues, feel free to reach out to us:
-          Support Hours: Monday to Saturday, 10:00 AM – 6:00 PM IST
-
-Note: For payment or download queries, please share your Registered Mobile Number and Order Number / Razorpay Payment ID for faster resolution (within 24–48 working hours).</p>
-          <div class="contact-links">
-            <a href="tel:+1234567890">Mobile: +91-123456790</a>
-            <a href="mailto:abcd@gmail.com">Email: abcd@gmail.com</a>
-          </div>
-        </section>
+        <section class="legal-card" id="terms"><h3>Terms & Conditions</h3><p>Personal educational use only. Purchased PDFs are valid for single download link (15 minutes) after Razorpay payment.</p></section>
+        <section class="legal-card" id="privacy-policy"><h3>Privacy Policy</h3><p>Name and mobile number are used only for order verification and review eligibility. Payments are processed via Razorpay.</p></section>
+        <section class="legal-card" id="refund-policy"><h3>Refund Policy</h3><p>Digital PDF sales are final. For payment/download issues, contact support with Order ID / Payment ID within 24–48 hours.</p></section>
+        <section class="legal-card" id="contact-us"><h3>Contact Us</h3><p>Support Hours: Mon–Sat, 10:00 AM – 6:00 PM IST</p><div class="contact-links"><a href="tel:+1234567890">Mobile: +91-123456790</a><a href="mailto:abcd@gmail.com">Email: abcd@gmail.com</a></div></section>
       </div>
       <p class="copyright">© <span id="currentYear"></span> Study Goal. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Checkout dialog: required by the Buy Now flow -->
-  <div class="checkout-backdrop" id="checkoutBackdrop" role="dialog"
-       aria-modal="true" aria-labelledby="checkoutHeading">
+  <div class="checkout-backdrop" id="checkoutBackdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading">
     <section class="checkout-panel">
       <h3 id="checkoutHeading">Complete Your Order</h3>
       <p id="checkoutProduct">Selected PDF</p>
       <form id="checkoutForm">
         <label for="buyerName">पूरा नाम</label>
-        <input id="buyerName" name="name" type="text" autocomplete="name"
-               minlength="2" maxlength="100" required>
-
+        <input id="buyerName" name="name" type="text" minlength="2" maxlength="100" required>
         <label for="buyerMobile">मोबाइल नंबर</label>
-        <input id="buyerMobile" name="mobile" type="tel" inputmode="numeric"
-               autocomplete="tel" pattern="[6-9][0-9]{9}" maxlength="10"
-               placeholder="10 अंकों का मोबाइल नंबर" required>
-
+        <input id="buyerMobile" name="mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
         <label for="buyerEmail">ईमेल (वैकल्पिक)</label>
-        <input id="buyerEmail" name="email" type="email"
-               autocomplete="email" maxlength="150">
-
+        <input id="buyerEmail" name="email" type="email" maxlength="150">
         <div class="checkout-actions">
           <button class="btn btn-secondary" type="button" id="closeCheckout">बंद करें</button>
           <button class="btn btn-primary" type="submit" id="continuePayment">Continue to Payment</button>
         </div>
-        <div class="checkout-message" id="checkoutMessage"
-             role="status" aria-live="polite"></div>
+        <div class="checkout-message" id="checkoutMessage" role="status" aria-live="polite"></div>
       </form>
     </section>
   </div>
 
-  <!-- Review Submission Modal (Verified Buyers) -->
-  <div class="checkout-backdrop" id="reviewBackdrop" role="dialog"
-       aria-modal="true" aria-labelledby="reviewModalHeading">
+  <div class="checkout-backdrop" id="reviewBackdrop" role="dialog" aria-modal="true" aria-labelledby="reviewModalHeading">
     <section class="checkout-panel">
       <h3 id="reviewModalHeading">Write a Verified Review</h3>
-      <p>केवल सफल खरीदारी करने वाले छात्र ही रिव्यू दे सकते हैं (नाम या मोबाइल नंबर से सत्यापन होगा)।</p>
       <form id="reviewForm">
         <label for="reviewProductSelect">खरीदी गई PDF चुनें</label>
-        <select id="reviewProductSelect" name="product_id" required>
-          <option value="">-- PDF चुनें --</option>
-        </select>
-
-        <label for="reviewerName">आपका नाम (खरीदारी वाला नाम)</label>
-        <input id="reviewerName" name="customer_name" type="text"
-               minlength="2" maxlength="100" placeholder="उदा. मनीष राजपूत" required>
-
-        <label for="reviewerMobile">मोबाइल नंबर (खरीदारी वाला नंबर)</label>
-        <input id="reviewerMobile" name="customer_mobile" type="tel" inputmode="numeric"
-               pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
-
-        <label>आपकी रेटिंग (1 से 5 स्टार)</label>
-        <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rating out of 5">
-          <button type="button" class="star-btn active" data-star="1" aria-label="1 Star">★</button>
-          <button type="button" class="star-btn active" data-star="2" aria-label="2 Stars">★</button>
-          <button type="button" class="star-btn active" data-star="3" aria-label="3 Stars">★</button>
-          <button type="button" class="star-btn active" data-star="4" aria-label="4 Stars">★</button>
-          <button type="button" class="star-btn active" data-star="5" aria-label="5 Stars">★</button>
+        <select id="reviewProductSelect" name="product_id" required><option value="">-- PDF चुनें --</option></select>
+        <label for="reviewerName">आपका नाम</label>
+        <input id="reviewerName" name="customer_name" type="text" minlength="2" maxlength="100" required>
+        <label for="reviewerMobile">मोबाइल नंबर</label>
+        <input id="reviewerMobile" name="customer_mobile" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+        <label>आपकी रेटिंग</label>
+        <div class="star-picker" id="starPicker">
+          <button type="button" class="star-btn active" data-star="1">★</button>
+          <button type="button" class="star-btn active" data-star="2">★</button>
+          <button type="button" class="star-btn active" data-star="3">★</button>
+          <button type="button" class="star-btn active" data-star="4">★</button>
+          <button type="button" class="star-btn active" data-star="5">★</button>
         </div>
         <input type="hidden" id="reviewRatingInput" name="rating" value="5">
-
-        <label for="reviewComment">आपका अनुभव / कमेंट (अधिकतम 50 शब्द)</label>
-        <textarea id="reviewComment" name="comment" maxlength="420"
-                  placeholder="नोट्स कैसे लगे, संक्षेप में लिखें..." required></textarea>
-        <div class="field-hint">
-          <span>अधिकतम 50 शब्द (5–6 पंक्तियाँ)</span>
-          <span id="reviewWordCount">0 / 50 शब्द</span>
-        </div>
-
+        <label for="reviewComment">कमेंट (अधिकतम 50 शब्द)</label>
+        <textarea id="reviewComment" name="comment" maxlength="420" required></textarea>
+        <div class="field-hint"><span>अधिकतम 50 शब्द</span><span id="reviewWordCount">0 / 50 शब्द</span></div>
         <div class="checkout-actions">
           <button class="btn btn-secondary" type="button" id="closeReviewModal">बंद करें</button>
           <button class="btn btn-primary" type="submit" id="submitReviewBtn">Submit Review</button>
@@ -684,17 +460,17 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
     </section>
   </div>
 
-  <script>
+  <div class="sg-ad-reserve" id="sgAdReserve">AdSense Safe Slot (Bottom Reserve)</div>
+  <!-- ===================== PART 2: SCRIPT ===================== -->
+<script>
     /* ================================================================
-       CONFIGURATION
-       1. API_BASE: आपके Cloudflare Worker का मुख्य URL
-       2. SITE_LOGO_URL: भविष्य में अपने वेबसाइट लोगो की इमेज का सीधा URL
-          यहाँ quotes ("") के अंदर पेस्ट करें।
+       1. CONFIGURATION (दोनों बैकएंड सुरक्षित रूप से अलग-अलग)
        ================================================================ */
     const API_BASE = "https://study-goal-api.studygoalnotes-b5d.workers.dev";
-    const SITE_LOGO_URL = ""; // <-- अपना Logo Image URL यहाँ पेस्ट करें (जैसे: "https://i.ibb.co/...")
+    const GS_API_URL = "https://script.google.com/macros/s/AKfycbynMc2nqz8NX6rIq76p6Wlht0lYvWF4y86ckydCTIaCS5783Mw8iznu8FpW0zLtQho7tA/exec";
+    const SITE_LOGO_URL = ""; // अपना Logo URL यहाँ डालें (वैकल्पिक)
 
-    // Apply Top-Left Logo if URL is provided
+    // Top-Left Logo
     (function initSiteLogo() {
       const logoBox = document.getElementById("siteLogoBox");
       if (!logoBox || !SITE_LOGO_URL || !SITE_LOGO_URL.trim()) return;
@@ -707,6 +483,386 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
       logoBox.replaceChildren(img);
     })();
 
+    /* ================================================================
+       2. गीता सार / सुविचार (Google Sheet -> Quotes टैब)
+       ================================================================ */
+    let gitaPaused = false;
+    window.toggleGitaScroll = function () {
+      const track = document.getElementById("gitaTrack");
+      const btn = document.getElementById("gitaToggleBtn");
+      if (!track || !btn) return;
+      gitaPaused = !gitaPaused;
+      track.classList.toggle("paused", gitaPaused);
+      btn.textContent = gitaPaused ? "▶ चलाएँ" : "⏸ पॉज़";
+    };
+
+    async function loadGitaQuotes() {
+      const track = document.getElementById("gitaTrack");
+      if (!track) return;
+      const fallback = [
+        { text: "कर्म पर तुम्हारा अधिकार है, फल की चिंता मत करो।", source: "श्रीमद्भगवद्गीता" },
+        { text: "निरंतर अभ्यास ही सफलता की सबसे बड़ी कुंजी है।", source: "Study Goal" }
+      ];
+      let quotes = fallback;
+      try {
+        const res = await fetch(`${GS_API_URL}?type=quotes`);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) quotes = data;
+      } catch (_) {}
+
+      const buildItem = (q) => {
+        const item = document.createElement("div");
+        item.className = "gita-item";
+        const t = document.createElement("span");
+        t.textContent = q.text || "";
+        item.appendChild(t);
+        if (q.source) {
+          const s = document.createElement("span");
+          s.className = "gita-source";
+          s.textContent = "— " + q.source;
+          item.appendChild(s);
+        }
+        return item;
+      };
+
+      track.replaceChildren();
+      quotes.forEach((q) => track.appendChild(buildItem(q)));
+      quotes.forEach((q) => track.appendChild(buildItem(q)));
+    }
+
+    /* ================================================================
+       3. VIEW SWITCHER (PDF Notes / NCERT Quiz / MP Board / PYQ)
+       ================================================================ */
+    let sgQuizMode = "NCERT";
+    let sgQuizPool = [];
+    let sgActiveQs = [];
+    let sgCurrentIdx = 0;
+    let sgAnswers = {};
+    let sgTimerId = null;
+    let sgSecondsLeft = 0;
+    let sgTotalSeconds = 0;
+    let sgPyqData = [];
+
+    window.sgSwitchView = async function (view) {
+      document.querySelectorAll(".sg-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sgView === view);
+      });
+
+      const quizSec = document.getElementById("sgQuizSection");
+      const pyqSec = document.getElementById("sgPyqSection");
+      const notesSec = document.getElementById("pdf-notes");
+
+      quizSec.classList.toggle("active", view === "ncert" || view === "mpboard");
+      pyqSec.classList.toggle("active", view === "pyq");
+
+      if (view === "ncert" || view === "mpboard") {
+        sgQuizMode = view === "mpboard" ? "MP Board" : "NCERT";
+        document.getElementById("sgQuizHeading").textContent = sgQuizMode + " Quiz";
+        quizSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        await sgLoadClassQuiz(document.getElementById("sgClassSelect").value);
+      } else if (view === "pyq") {
+        pyqSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (sgPyqData.length === 0) await sgLoadPyq();
+      } else if (notesSec) {
+        notesSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    window.sgResetHome = function () {
+      clearInterval(sgTimerId);
+      sgSwitchView("notes");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    /* ================================================================
+       4. QUIZ ENGINE (CLASS_6Quiz – CLASS_12Quiz & Quiz_Results)
+       ================================================================ */
+    async function sgLoadClassQuiz(cls) {
+      const status = document.getElementById("sgQuizStatus");
+      status.textContent = "प्रश्न लोड हो रहे हैं…";
+      try {
+        const res = await fetch(`${GS_API_URL}?type=quiz&class=${encodeURIComponent(cls)}`);
+        const data = await res.json();
+        sgQuizPool = Array.isArray(data) ? data : [];
+        const subjects = [...new Set(sgQuizPool.map((q) => q.subject).filter(Boolean))];
+        document.getElementById("sgSubjectSelect").innerHTML =
+          `<option value="">सभी विषय</option>` + subjects.map((s) => `<option>${s}</option>`).join("");
+        document.getElementById("sgChapterSelect").innerHTML = `<option value="">सभी अध्याय</option>`;
+        status.textContent = sgQuizPool.length
+          ? `${sgQuizPool.length} प्रश्न उपलब्ध`
+          : "इस कक्षा में अभी प्रश्न नहीं जुड़े हैं।";
+      } catch (_) {
+        status.textContent = "प्रश्न लोड नहीं हो सके।";
+      }
+    }
+
+    document.getElementById("sgClassSelect").addEventListener("change", (e) => {
+      sgLoadClassQuiz(e.target.value);
+    });
+
+    document.getElementById("sgSubjectSelect").addEventListener("change", (e) => {
+      const sub = e.target.value;
+      const chapters = [...new Set(
+        sgQuizPool.filter((q) => !sub || q.subject === sub).map((q) => q.chapter).filter(Boolean)
+      )];
+      document.getElementById("sgChapterSelect").innerHTML =
+        `<option value="">सभी अध्याय</option>` + chapters.map((c) => `<option>${c}</option>`).join("");
+    });
+
+    window.sgStartQuiz = function () {
+      const studentName = document.getElementById("sgStudentName").value.trim();
+      if (!studentName) {
+        alert("कृपया टेस्ट शुरू करने से पहले अपना नाम लिखें।");
+        document.getElementById("sgStudentName").focus();
+        return;
+      }
+      const sub = document.getElementById("sgSubjectSelect").value;
+      const chap = document.getElementById("sgChapterSelect").value;
+      const setSize = Number(document.getElementById("sgSetSize").value) || 10;
+
+      let pool = sgQuizPool.filter((q) => (!sub || q.subject === sub) && (!chap || q.chapter === chap));
+      if (pool.length === 0) {
+        alert("चुने गए विषय/अध्याय के लिए अभी प्रश्न उपलब्ध नहीं हैं।");
+        return;
+      }
+
+      sgActiveQs = [...pool].sort(() => Math.random() - 0.5).slice(0, setSize);
+      sgCurrentIdx = 0;
+      sgAnswers = {};
+      sgTotalSeconds = sgActiveQs.length * 60;
+      sgSecondsLeft = sgTotalSeconds;
+
+      clearInterval(sgTimerId);
+      sgTimerId = setInterval(() => {
+        sgSecondsLeft--;
+        sgUpdateTimer();
+        if (sgSecondsLeft <= 0) {
+          clearInterval(sgTimerId);
+          sgSubmitQuiz();
+        }
+      }, 1000);
+
+      sgRenderQuestion();
+    };
+
+    function sgUpdateTimer() {
+      const el = document.getElementById("sgTimerText");
+      if (!el) return;
+      const m = String(Math.floor(Math.max(0, sgSecondsLeft) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, sgSecondsLeft) % 60).padStart(2, "0");
+      el.textContent = `समय: ${m}:${s}`;
+    }
+
+    function sgRenderQuestion() {
+      const stage = document.getElementById("sgQuizStage");
+      const q = sgActiveQs[sgCurrentIdx];
+      stage.innerHTML = "";
+
+      const card = document.createElement("div");
+      card.className = "sg-q-card";
+
+      const meta = document.createElement("div");
+      meta.style.cssText = "display:flex;justify-content:space-between;color:#f4c86a;font-size:.85rem;margin-bottom:10px;font-weight:700;";
+      const qNum = document.createElement("span");
+      qNum.textContent = `प्रश्न ${sgCurrentIdx + 1} / ${sgActiveQs.length}`;
+      const timer = document.createElement("span");
+      timer.id = "sgTimerText";
+      meta.append(qNum, timer);
+
+      const title = document.createElement("h3");
+      title.style.margin = "0 0 14px";
+      title.textContent = q.question;
+
+      card.append(meta, title);
+
+      [["A", q.optA], ["B", q.optB], ["C", q.optC], ["D", q.optD]].forEach(([key, val]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sg-opt-btn" + (sgAnswers[sgCurrentIdx] === key ? " selected" : "");
+        btn.textContent = `${key}. ${val}`;
+        btn.onclick = () => {
+          sgAnswers[sgCurrentIdx] = key;
+          sgRenderQuestion();
+        };
+        card.appendChild(btn);
+      });
+
+      const nav = document.createElement("div");
+      nav.style.cssText = "display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap;";
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "btn btn-secondary btn-sm";
+      prevBtn.textContent = "पिछला";
+      prevBtn.disabled = sgCurrentIdx === 0;
+      prevBtn.onclick = () => { sgCurrentIdx--; sgRenderQuestion(); };
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "btn btn-primary btn-sm";
+      nextBtn.textContent = sgCurrentIdx === sgActiveQs.length - 1 ? "Submit Test" : "अगला";
+      nextBtn.onclick = () => {
+        if (sgCurrentIdx === sgActiveQs.length - 1) sgSubmitQuiz();
+        else { sgCurrentIdx++; sgRenderQuestion(); }
+      };
+
+      nav.append(prevBtn, nextBtn);
+      card.appendChild(nav);
+      stage.appendChild(card);
+      sgUpdateTimer();
+    }
+
+    function sgSubmitQuiz() {
+      clearInterval(sgTimerId);
+      let score = 0;
+      const wrongList = [];
+      sgActiveQs.forEach((q, i) => {
+        if (sgAnswers[i] === q.answer) score++;
+        else wrongList.push(q);
+      });
+
+      const studentName = document.getElementById("sgStudentName").value.trim();
+      const cls = document.getElementById("sgClassSelect").value;
+      const sub = document.getElementById("sgSubjectSelect").value || "All";
+      const chap = document.getElementById("sgChapterSelect").value || "All";
+      const timeTaken = Math.max(0, sgTotalSeconds - sgSecondsLeft);
+
+      // Quiz_Results टैब में नाम और स्कोर भेजना
+      fetch(GS_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "save_result",
+          student_name: studentName,
+          class: cls,
+          subject: `${sgQuizMode} - ${sub}`,
+          chapter: chap,
+          set_no: `${sgActiveQs.length}Q`,
+          score,
+          total: sgActiveQs.length,
+          time_taken_sec: timeTaken
+        })
+      }).catch(() => {});
+
+      const stage = document.getElementById("sgQuizStage");
+      stage.innerHTML = "";
+
+      const summary = document.createElement("div");
+      summary.className = "sg-q-card";
+      const h = document.createElement("h3");
+      h.style.margin = "0 0 6px";
+      h.textContent = `${studentName} — स्कोर: ${score} / ${sgActiveQs.length}`;
+      const p = document.createElement("p");
+      p.style.cssText = "color:var(--muted);margin:0;";
+      p.textContent = `समय लगा: ${timeTaken} सेकंड | परिणाम Google Sheet (Quiz_Results) में सेव करने के लिए भेजा गया।`;
+      summary.append(h, p);
+      stage.appendChild(summary);
+
+      sgActiveQs.forEach((q, i) => {
+        const picked = sgAnswers[i] || "—";
+        const ok = picked === q.answer;
+        const item = document.createElement("div");
+        item.className = "sg-q-card";
+        const qt = document.createElement("div");
+        qt.style.cssText = `font-weight:700;color:${ok ? "#4ade80" : "#f87171"}`;
+        qt.textContent = `${i + 1}. ${q.question}`;
+        const ans = document.createElement("div");
+        ans.style.cssText = "font-size:.88rem;margin-top:4px;";
+        ans.textContent = `आपका उत्तर: ${picked} | सही उत्तर: ${q.answer}`;
+        const exp = document.createElement("div");
+        exp.style.cssText = "font-size:.84rem;color:var(--muted);margin-top:4px;";
+        exp.textContent = q.explanation || "";
+        item.append(qt, ans, exp);
+        stage.appendChild(item);
+      });
+
+      if (wrongList.length > 0) {
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "btn btn-primary btn-sm";
+        retry.style.marginTop = "12px";
+        retry.textContent = `गलत प्रश्न दोहराएँ (${wrongList.length})`;
+        retry.onclick = () => {
+          sgActiveQs = wrongList;
+          sgCurrentIdx = 0;
+          sgAnswers = {};
+          sgTotalSeconds = sgActiveQs.length * 60;
+          sgSecondsLeft = sgTotalSeconds;
+          clearInterval(sgTimerId);
+          sgTimerId = setInterval(() => {
+            sgSecondsLeft--;
+            sgUpdateTimer();
+            if (sgSecondsLeft <= 0) sgSubmitQuiz();
+          }, 1000);
+          sgRenderQuestion();
+        };
+        stage.appendChild(retry);
+      }
+    }
+
+    /* ================================================================
+       5. PREVIOUS YEAR PAPERS VIEWER (PREVIOUS_papers टैब)
+       ================================================================ */
+    async function sgLoadPyq() {
+      const stage = document.getElementById("sgPyqStage");
+      stage.textContent = "Previous Year Papers लोड हो रहे हैं…";
+      try {
+        const res = await fetch(`${GS_API_URL}?type=pyq`);
+        const data = await res.json();
+        sgPyqData = Array.isArray(data) ? data : [];
+        const fill = (id, key, label) => {
+          const el = document.getElementById(id);
+          const vals = [...new Set(sgPyqData.map((x) => x[key]).filter(Boolean))];
+          el.innerHTML = `<option value="">${label}</option>` + vals.map((v) => `<option>${v}</option>`).join("");
+          el.onchange = sgRenderPyq;
+        };
+        fill("sgPyqClass", "class", "सभी कक्षाएँ");
+        fill("sgPyqYear", "year", "सभी वर्ष");
+        fill("sgPyqSubject", "subject", "सभी विषय");
+        sgRenderPyq();
+      } catch (_) {
+        stage.textContent = "Previous Papers लोड नहीं हो सके।";
+      }
+    }
+
+    function sgRenderPyq() {
+      const c = document.getElementById("sgPyqClass").value;
+      const y = document.getElementById("sgPyqYear").value;
+      const s = document.getElementById("sgPyqSubject").value;
+      const stage = document.getElementById("sgPyqStage");
+      stage.innerHTML = "";
+
+      const list = sgPyqData.filter((p) => (!c || p.class === c) && (!y || p.year === y) && (!s || p.subject === s));
+      if (!list.length) {
+        stage.textContent = "इस फ़िल्टर के लिए कोई पेपर उपलब्ध नहीं है।";
+        return;
+      }
+
+      list.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "sg-pyq-card";
+        const heading = document.createElement("strong");
+        heading.textContent = `Class ${p.class} | ${p.subject} (${p.year})`;
+        card.appendChild(heading);
+
+        [["Quarterly (त्रैमासिक)", p.quarterly_img], ["Half-Yearly (अर्धवार्षिक)", p.half_yearly_img], ["Yearly (वार्षिक)", p.yearly_img]].forEach(([lbl, url]) => {
+          if (!url) return;
+          const cap = document.createElement("div");
+          cap.style.cssText = "font-size:.78rem;color:var(--gold);margin-top:8px;";
+          cap.textContent = lbl;
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = `${p.subject} ${lbl}`;
+          img.loading = "lazy";
+          card.append(cap, img);
+        });
+        stage.appendChild(card);
+      });
+    }
+
+    /* ================================================================
+       6. EXISTING CLOUDFLARE WORKER: PRODUCTS, RAZORPAY & REVIEWS
+       ================================================================ */
     let loadedProducts = [];
     const productGrid = document.getElementById("productGrid");
 
@@ -723,7 +879,6 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
 
       const imageArea = document.createElement("div");
       imageArea.className = "product-image";
-
       const coverUrl = String(product.cover_image_url || product.image || "").trim();
       if (coverUrl !== "") {
         const img = document.createElement("img");
@@ -740,32 +895,24 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
 
       const content = document.createElement("div");
       content.className = "product-content";
-
       const title = document.createElement("h3");
       title.className = "product-title";
       title.textContent = product.title || "PDF Notes";
-
       const description = document.createElement("p");
       description.className = "product-description";
       description.textContent = product.description || "";
-
       const meta = document.createElement("div");
       meta.className = "product-meta";
-
       const name = document.createElement("span");
       name.className = "product-name";
       name.textContent = product.product_name || product.productName || "Digital PDF";
-
       const price = document.createElement("span");
       price.className = "product-price";
       price.textContent = product.displayPrice || formatRupeesFromPaise(product.price_paise);
-
       meta.append(name, price);
-
       const tag = document.createElement("span");
       tag.className = "tag";
       tag.textContent = product.tag || "Complete Notes";
-
       const buy = document.createElement("button");
       buy.type = "button";
       buy.className = "btn btn-primary buy-btn";
@@ -786,7 +933,6 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
       defaultOpt.value = "";
       defaultOpt.textContent = "-- PDF चुनें --";
       select.appendChild(defaultOpt);
-
       products.forEach((p) => {
         const opt = document.createElement("option");
         opt.value = p.id;
@@ -797,53 +943,25 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
     }
 
     async function loadProductsFromApi() {
-      productGrid.replaceChildren();
-      const loadingEl = document.createElement("div");
-      loadingEl.className = "empty-state";
-      loadingEl.textContent = "PDF नोट्स लोड हो रहे हैं…";
-      productGrid.appendChild(loadingEl);
-
+      productGrid.innerHTML = '<div class="empty-state">PDF नोट्स लोड हो रहे हैं…</div>';
       try {
-        const response = await fetch(`${API_BASE}/api/products`, {
-          method: "GET",
-          headers: { "Accept": "application/json" }
-        });
+        const response = await fetch(`${API_BASE}/api/products`, { headers: { Accept: "application/json" } });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok || data.success === false) {
-          throw new Error(data.error || "उत्पाद लोड नहीं हो सके।");
-        }
-
+        if (!response.ok || data.success === false) throw new Error(data.error || "उत्पाद लोड नहीं हो सके।");
         const list = Array.isArray(data.products) ? data.products : [];
-        loadedProducts = list.map((item) => ({
-          ...item,
-          displayPrice: formatRupeesFromPaise(item.price_paise)
-        }));
-
+        loadedProducts = list.map((item) => ({ ...item, displayPrice: formatRupeesFromPaise(item.price_paise) }));
         productGrid.replaceChildren();
         if (loadedProducts.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          empty.textContent = "अभी कोई सक्रिय PDF नोट्स उपलब्ध नहीं हैं।";
-          productGrid.appendChild(empty);
+          productGrid.innerHTML = '<div class="empty-state">अभी कोई सक्रिय PDF नोट्स उपलब्ध नहीं हैं।</div>';
           return;
         }
-
-        loadedProducts.forEach((product) => {
-          productGrid.appendChild(createProductCard(product));
-        });
+        loadedProducts.forEach((p) => productGrid.appendChild(createProductCard(p)));
         populateReviewProductOptions(loadedProducts);
       } catch (err) {
-        productGrid.replaceChildren();
-        const errBox = document.createElement("div");
-        errBox.className = "empty-state";
-        errBox.textContent = err.message || "PDF सूची लोड करने में समस्या आई। कृपया पेज रीफ्रेश करें।";
-        productGrid.appendChild(errBox);
+        productGrid.innerHTML = `<div class="empty-state">${err.message || "PDF सूची लोड करने में समस्या आई।"}</div>`;
       }
     }
 
-    /* ================================================================
-       CHECKOUT & RAZORPAY FLOW (ALIGNED WITH NEW WORKER)
-       ================================================================ */
     let selectedProduct = null;
     const checkoutBackdrop = document.getElementById("checkoutBackdrop");
     const checkoutForm = document.getElementById("checkoutForm");
@@ -852,162 +970,103 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
 
     function openCheckout(product) {
       selectedProduct = product;
-      const labelPrice = product.displayPrice || formatRupeesFromPaise(product.price_paise);
-      document.getElementById("checkoutProduct").textContent = `${product.title} — ${labelPrice}`;
+      document.getElementById("checkoutProduct").textContent = `${product.title} — ${product.displayPrice || formatRupeesFromPaise(product.price_paise)}`;
       checkoutMessage.textContent = "";
       checkoutBackdrop.classList.add("open");
       document.getElementById("buyerName").focus();
     }
-
     function closeCheckout() {
       checkoutBackdrop.classList.remove("open");
       checkoutForm.reset();
       selectedProduct = null;
     }
-
     document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
-    checkoutBackdrop.addEventListener("click", (event) => {
-      if (event.target === checkoutBackdrop && !continuePayment.disabled) closeCheckout();
-    });
+    checkoutBackdrop.addEventListener("click", (e) => { if (e.target === checkoutBackdrop && !continuePayment.disabled) closeCheckout(); });
 
     async function postApi(path, payload) {
-      const response = await fetch(`${API_BASE}${path}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+      const res = await fetch(`${API_BASE}${path}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.success === false) {
-        throw new Error(data.error || "अनुरोध पूरा नहीं हुआ।");
-      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.error || "अनुरोध पूरा नहीं हुआ।");
       return data;
     }
 
     function loadRazorpay() {
       return new Promise((resolve, reject) => {
         if (window.Razorpay) return resolve();
-        const script = document.createElement("script");
-        script.src = "https://checkout.razorpay.com/v1/checkout.js";
-        script.onload = resolve;
-        script.onerror = () => reject(new Error("Razorpay Checkout लोड नहीं हुआ।"));
-        document.head.appendChild(script);
+        const s = document.createElement("script");
+        s.src = "https://checkout.razorpay.com/v1/checkout.js";
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Razorpay Checkout लोड नहीं हुआ।"));
+        document.head.appendChild(s);
       });
     }
 
-    checkoutForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    checkoutForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
       if (!selectedProduct) return;
       continuePayment.disabled = true;
       checkoutMessage.textContent = "ऑर्डर बनाया जा रहा है…";
-
       try {
         const form = new FormData(checkoutForm);
         const customerName = String(form.get("name") || "").trim();
         const customerMobile = String(form.get("mobile") || "").trim();
         const customerEmail = String(form.get("email") || "").trim();
 
-        // Worker expects customer_name, customer_mobile, customer_email, product_id
         const orderData = await postApi("/api/orders", {
-          customer_name: customerName,
-          customer_mobile: customerMobile,
-          customer_email: customerEmail,
-          product_id: selectedProduct.id
+          customer_name: customerName, customer_mobile: customerMobile, customer_email: customerEmail, product_id: selectedProduct.id
         });
-
         checkoutMessage.textContent = "पेमेंट गेटवे तैयार किया जा रहा है…";
-        const paymentData = await postApi("/api/payments/create", {
-          order_id: orderData.order.id
-        });
-
+        const paymentData = await postApi("/api/payments/create", { order_id: orderData.order.id });
         const rz = paymentData.razorpay;
-        if (!rz || !rz.key_id || !rz.order_id) {
-          throw new Error("पेमेंट ऑर्डर विवरण प्राप्त नहीं हुआ।");
-        }
+        if (!rz || !rz.key_id || !rz.order_id) throw new Error("पेमेंट ऑर्डर विवरण प्राप्त नहीं हुआ।");
 
         await loadRazorpay();
-
-        const options = {
-          key: rz.key_id,
-          amount: rz.amount_paise,
-          currency: rz.currency || "INR",
-          name: "Study Goal",
-          description: selectedProduct.title,
-          order_id: rz.order_id,
-          prefill: {
-            name: rz.customer_name || customerName,
-            contact: rz.customer_phone || customerMobile,
-            email: rz.customer_email || customerEmail
-          },
+        const checkout = new Razorpay({
+          key: rz.key_id, amount: rz.amount_paise, currency: rz.currency || "INR",
+          name: "Study Goal", description: selectedProduct.title, order_id: rz.order_id,
+          prefill: { name: rz.customer_name || customerName, contact: rz.customer_phone || customerMobile, email: rz.customer_email || customerEmail },
           theme: { color: "#f4c86a" },
-          modal: {
-            ondismiss: () => {
-              checkoutMessage.textContent = "Checkout बंद हुआ। यदि भुगतान किया हो तो पेज बंद न करें; सहायता के लिए संपर्क करें।";
-              continuePayment.disabled = false;
-            }
-          },
+          modal: { ondismiss: () => { checkoutMessage.textContent = "Checkout बंद हुआ।"; continuePayment.disabled = false; } },
           handler: async function (response) {
             checkoutMessage.textContent = "भुगतान की सर्वर पर पुष्टि हो रही है…";
             try {
               const verified = await postApi("/api/payments/verify", {
-                order_id: orderData.order.id,
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
+                order_id: orderData.order.id, razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature
               });
-
-              let downloadToken = verified.download_token;
-              if (!downloadToken) {
-                for (let attempt = 0; attempt < 5 && !downloadToken; attempt++) {
-                  await new Promise((resolve) => setTimeout(resolve, 2500));
-                  try {
-                    const tokenResult = await postApi("/api/download-token", {
-                      order_id: orderData.order.id,
-                      razorpay_payment_id: response.razorpay_payment_id
-                    });
-                    downloadToken = tokenResult.download_token;
-                  } catch (retryError) {
-                    if (attempt === 4) throw retryError;
-                  }
+              let token = verified.download_token;
+              if (!token) {
+                for (let attempt = 0; attempt < 5 && !token; attempt++) {
+                  await new Promise((r) => setTimeout(r, 2500));
+                  const tr = await postApi("/api/download-token", { order_id: orderData.order.id, razorpay_payment_id: response.razorpay_payment_id });
+                  token = tr.download_token;
                 }
               }
-
-              if (!downloadToken) {
-                throw new Error("भुगतान captured होने की पुष्टि अभी नहीं मिली। कृपया सहायता से संपर्क करें।");
-              }
-
-              checkoutMessage.textContent = "भुगतान सत्यापित। PDF डाउनलोड शुरू हो रहा है…";
+              if (!token) throw new Error("भुगतान की पुष्टि अभी नहीं मिली।");
               const link = document.createElement("a");
-              link.href = `${API_BASE}/api/download/${encodeURIComponent(downloadToken)}`;
+              link.href = `${API_BASE}/api/download/${encodeURIComponent(token)}`;
               link.rel = "noopener";
               document.body.appendChild(link);
               link.click();
               link.remove();
-
-              checkoutMessage.textContent = "डाउनलोड शुरू हो गया है। यह लिंक 15 मिनट और एक बार के उपयोग के लिए मान्य है।";
+              checkoutMessage.textContent = "डाउनलोड शुरू हो गया है। यह लिंक 15 मिनट के लिए मान्य है।";
               continuePayment.disabled = false;
-            } catch (error) {
-              checkoutMessage.textContent = error.message || "भुगतान की पुष्टि नहीं हो सकी।";
+            } catch (err) {
+              checkoutMessage.textContent = err.message || "भुगतान की पुष्टि नहीं हो सकी।";
               continuePayment.disabled = false;
             }
           }
-        };
-
-        const checkout = new Razorpay(options);
-        checkout.on("payment.failed", function () {
-          checkoutMessage.textContent = "भुगतान सफल नहीं हुआ। आप दोबारा प्रयास कर सकते हैं।";
-          continuePayment.disabled = false;
         });
+        checkout.on("payment.failed", () => { checkoutMessage.textContent = "भुगतान सफल नहीं हुआ।"; continuePayment.disabled = false; });
         checkout.open();
-        checkoutMessage.textContent = "Razorpay Checkout खुल रहा है…";
-      } catch (error) {
-        checkoutMessage.textContent = error.message || "कुछ समस्या हुई।";
+      } catch (err) {
+        checkoutMessage.textContent = err.message || "कुछ समस्या हुई।";
         continuePayment.disabled = false;
       }
     });
 
-    /* ================================================================
-       MOVING CUSTOMER REVIEWS & VERIFIED REVIEW FORM
-       ================================================================ */
     const reviewTrack = document.getElementById("reviewTrack");
     const reviewsEmptyState = document.getElementById("reviewsEmptyState");
     const reviewsSummaryBadge = document.getElementById("reviewsSummaryBadge");
@@ -1019,127 +1078,59 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
     const reviewCommentInput = document.getElementById("reviewComment");
     const reviewWordCountEl = document.getElementById("reviewWordCount");
     const reviewRatingInput = document.getElementById("reviewRatingInput");
-
     let isReviewPaused = false;
 
-    function countWords(text) {
-      const cleaned = String(text || "").trim();
-      if (!cleaned) return 0;
-      return cleaned.split(/\s+/).filter(Boolean).length;
+    const countWords = (t) => String(t || "").trim() ? String(t).trim().split(/\s+/).filter(Boolean).length : 0;
+    const renderStarsText = (r) => { const n = Math.max(1, Math.min(5, Math.round(Number(r) || 5))); return "★".repeat(n) + "☆".repeat(5 - n); };
+    function formatReviewDate(iso) {
+      if (!iso) return "";
+      const d = new Date(String(iso).includes("T") ? iso : `${iso}Z`);
+      return Number.isNaN(d.getTime()) ? String(iso).slice(0, 10) : d.toLocaleDateString("hi-IN", { day: "2-digit", month: "short", year: "numeric" });
     }
-
-    function formatReviewDate(isoStr) {
-      if (!isoStr) return "";
-      const normalized = String(isoStr).includes("T") ? isoStr : `${isoStr}Z`;
-      const d = new Date(normalized);
-      if (Number.isNaN(d.getTime())) return String(isoStr).slice(0, 10);
-      return d.toLocaleDateString("hi-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-    }
-
-    function renderStarsText(rating) {
-      const r = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
-      return "★".repeat(r) + "☆".repeat(5 - r);
-    }
-
-    function buildReviewCard(review, isClone = false) {
+    function buildReviewCard(rev, isClone = false) {
       const card = document.createElement("article");
       card.className = "review-card";
       if (isClone) card.setAttribute("aria-hidden", "true");
-
-      const top = document.createElement("div");
-      top.className = "review-card-top";
-
-      const authorWrap = document.createElement("div");
-      authorWrap.className = "review-author-wrap";
-
-      const author = document.createElement("span");
-      author.className = "review-author";
-      author.textContent = review.customer_name || "Student";
-
-      const badge = document.createElement("span");
-      badge.className = "verified-buyer-pill";
-      badge.textContent = "Verified Buyer";
-
-      authorWrap.append(author, badge);
-
-      const date = document.createElement("span");
-      date.className = "review-date";
-      date.textContent = formatReviewDate(review.created_at);
-
-      top.append(authorWrap, date);
-
-      const metaRow = document.createElement("div");
-      metaRow.className = "review-meta-row";
-
-      const stars = document.createElement("span");
-      stars.className = "review-stars";
-      stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
-      stars.textContent = renderStarsText(review.rating);
-
-      const prodTag = document.createElement("span");
-      prodTag.className = "review-product-tag";
-      prodTag.textContent = review.product_title || "Study Goal PDF";
-
-      metaRow.append(stars, prodTag);
-
-      const comment = document.createElement("p");
-      comment.className = "review-comment";
-      // Safe textContent prevents any HTML or script injection
-      comment.textContent = review.comment || "";
-
-      card.append(top, metaRow, comment);
+      const top = document.createElement("div"); top.className = "review-card-top";
+      const aw = document.createElement("div"); aw.className = "review-author-wrap";
+      const au = document.createElement("span"); au.className = "review-author"; au.textContent = rev.customer_name || "Student";
+      const bd = document.createElement("span"); bd.className = "verified-buyer-pill"; bd.textContent = "Verified Buyer";
+      aw.append(au, bd);
+      const dt = document.createElement("span"); dt.className = "review-date"; dt.textContent = formatReviewDate(rev.created_at);
+      top.append(aw, dt);
+      const mr = document.createElement("div"); mr.className = "review-meta-row";
+      const st = document.createElement("span"); st.className = "review-stars"; st.textContent = renderStarsText(rev.rating);
+      const pt = document.createElement("span"); pt.className = "review-product-tag"; pt.textContent = rev.product_title || "Study Goal PDF";
+      mr.append(st, pt);
+      const cm = document.createElement("p"); cm.className = "review-comment"; cm.textContent = rev.comment || "";
+      card.append(top, mr, cm);
       return card;
     }
 
     async function loadReviewsFromApi() {
       try {
-        const res = await fetch(`${API_BASE}/api/reviews`, {
-          method: "GET",
-          headers: { "Accept": "application/json" }
-        });
+        const res = await fetch(`${API_BASE}/api/reviews`, { headers: { Accept: "application/json" } });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === false) {
-          throw new Error(data.error || "रिव्यू लोड नहीं हो सके।");
-        }
-
+        if (!res.ok || data.success === false) throw new Error();
         const reviews = Array.isArray(data.reviews) ? data.reviews : [];
         reviewTrack.replaceChildren();
-
-        if (reviews.length === 0) {
-          reviewTrack.hidden = true;
-          reviewTrack.classList.remove("scrolling");
-          reviewsEmptyState.hidden = false;
-          reviewsEmptyState.textContent = "अभी तक कोई रिव्यू नहीं है। पहली खरीदारी के बाद अपना अनुभव साझा करें!";
+        if (!reviews.length) {
+          reviewTrack.hidden = true; reviewsEmptyState.hidden = false;
+          reviewsEmptyState.textContent = "अभी तक कोई रिव्यू नहीं है।";
           reviewsSummaryBadge.textContent = "★ 5.0 • Verified Reviews";
           return;
         }
-
-        const avg = (
-          reviews.reduce((sum, item) => sum + (Number(item.rating) || 5), 0) / reviews.length
-        ).toFixed(1);
+        const avg = (reviews.reduce((s, x) => s + (Number(x.rating) || 5), 0) / reviews.length).toFixed(1);
         reviewsSummaryBadge.textContent = `★ ${avg} (${reviews.length} Reviews)`;
-
-        reviewsEmptyState.hidden = true;
-        reviewTrack.hidden = false;
-
-        reviews.forEach((rev) => reviewTrack.appendChild(buildReviewCard(rev, false)));
-
-        // Seamless vertical marquee when 2 or more reviews exist
+        reviewsEmptyState.hidden = true; reviewTrack.hidden = false;
+        reviews.forEach((r) => reviewTrack.appendChild(buildReviewCard(r, false)));
         if (reviews.length >= 2) {
-          reviews.forEach((rev) => reviewTrack.appendChild(buildReviewCard(rev, true)));
-          const durationSec = Math.max(18, reviews.length * 6);
-          reviewTrack.style.setProperty("--scroll-duration", `${durationSec}s`);
+          reviews.forEach((r) => reviewTrack.appendChild(buildReviewCard(r, true)));
+          reviewTrack.style.setProperty("--scroll-duration", `${Math.max(18, reviews.length * 6)}s`);
           reviewTrack.classList.add("scrolling");
-        } else {
-          reviewTrack.classList.remove("scrolling");
         }
-      } catch {
-        reviewTrack.hidden = true;
-        reviewsEmptyState.hidden = false;
+      } catch (_) {
+        reviewTrack.hidden = true; reviewsEmptyState.hidden = false;
         reviewsEmptyState.textContent = "अभी रिव्यू उपलब्ध नहीं हैं।";
       }
     }
@@ -1148,75 +1139,34 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
       isReviewPaused = !isReviewPaused;
       reviewTrack.classList.toggle("paused", isReviewPaused);
       toggleReviewScrollBtn.textContent = isReviewPaused ? "Play" : "Pause";
-      toggleReviewScrollBtn.setAttribute("aria-pressed", String(isReviewPaused));
     });
 
-    // Star Rating Picker
     const starButtons = Array.from(document.querySelectorAll("#starPicker .star-btn"));
-    function setStarRating(val) {
-      const rating = Math.max(1, Math.min(5, Number(val) || 5));
-      reviewRatingInput.value = String(rating);
-      starButtons.forEach((btn) => {
-        const starVal = Number(btn.dataset.star);
-        btn.classList.toggle("active", starVal <= rating);
-      });
+    function setStarRating(v) {
+      const r = Math.max(1, Math.min(5, Number(v) || 5));
+      reviewRatingInput.value = String(r);
+      starButtons.forEach((b) => b.classList.toggle("active", Number(b.dataset.star) <= r));
     }
-    starButtons.forEach((btn) => {
-      btn.addEventListener("click", () => setStarRating(btn.dataset.star));
-    });
-
+    starButtons.forEach((b) => b.addEventListener("click", () => setStarRating(b.dataset.star)));
     reviewCommentInput.addEventListener("input", () => {
-      const words = countWords(reviewCommentInput.value);
-      reviewWordCountEl.textContent = `${words} / 50 शब्द`;
-      reviewWordCountEl.style.color = words > 50 ? "#ff8a8a" : "";
+      const w = countWords(reviewCommentInput.value);
+      reviewWordCountEl.textContent = `${w} / 50 शब्द`;
+      reviewWordCountEl.style.color = w > 50 ? "#ff8a8a" : "";
     });
-
     document.getElementById("openReviewModal").addEventListener("click", () => {
-      reviewMessage.textContent = "";
-      setStarRating(5);
-      reviewWordCountEl.textContent = "0 / 50 शब्द";
+      reviewMessage.textContent = ""; setStarRating(5); reviewWordCountEl.textContent = "0 / 50 शब्द";
       reviewBackdrop.classList.add("open");
-      document.getElementById("reviewProductSelect").focus();
     });
-
-    function closeReviewModal() {
-      reviewBackdrop.classList.remove("open");
-      reviewForm.reset();
-      setStarRating(5);
-      reviewWordCountEl.textContent = "0 / 50 शब्द";
-    }
-
+    function closeReviewModal() { reviewBackdrop.classList.remove("open"); reviewForm.reset(); setStarRating(5); }
     document.getElementById("closeReviewModal").addEventListener("click", closeReviewModal);
-    reviewBackdrop.addEventListener("click", (event) => {
-      if (event.target === reviewBackdrop && !submitReviewBtn.disabled) closeReviewModal();
-    });
+    reviewBackdrop.addEventListener("click", (e) => { if (e.target === reviewBackdrop && !submitReviewBtn.disabled) closeReviewModal(); });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        if (checkoutBackdrop.classList.contains("open") && !continuePayment.disabled) {
-          closeCheckout();
-        }
-        if (reviewBackdrop.classList.contains("open") && !submitReviewBtn.disabled) {
-          closeReviewModal();
-        }
-      }
-    });
-
-    reviewForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const words = countWords(reviewCommentInput.value);
-      if (words === 0) {
-        reviewMessage.textContent = "कृपया अपना कमेंट लिखें।";
-        return;
-      }
-      if (words > 50) {
-        reviewMessage.textContent = "कमेंट अधिकतम 50 शब्दों तक ही सीमित रखें।";
-        return;
-      }
-
+    reviewForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const w = countWords(reviewCommentInput.value);
+      if (w === 0 || w > 50) { reviewMessage.textContent = "कमेंट 1 से 50 शब्दों के बीच रखें।"; return; }
       submitReviewBtn.disabled = true;
-      reviewMessage.textContent = "खरीदारी और रिव्यू की जाँच हो रही है…";
-
+      reviewMessage.textContent = "जाँच हो रही है…";
       try {
         const form = new FormData(reviewForm);
         await postApi("/api/reviews", {
@@ -1226,23 +1176,20 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
           rating: Number(form.get("rating") || 5),
           comment: String(form.get("comment") || "").trim()
         });
-
-        reviewMessage.textContent = "धन्यवाद! आपका रिव्यू सफलतापूर्वक जुड़ गया है।";
+        reviewMessage.textContent = "धन्यवाद! आपका रिव्यू जुड़ गया है।";
         await loadReviewsFromApi();
-        setTimeout(() => {
-          submitReviewBtn.disabled = false;
-          closeReviewModal();
-        }, 1200);
-      } catch (error) {
-        reviewMessage.textContent = error.message || "रिव्यू जमा नहीं हो सका।";
+        setTimeout(() => { submitReviewBtn.disabled = false; closeReviewModal(); }, 1200);
+      } catch (err) {
+        reviewMessage.textContent = err.message || "रिव्यू जमा नहीं हो सका।";
         submitReviewBtn.disabled = false;
       }
     });
 
-    // Initialize Page Data
+    // Initialize Everything
+    loadGitaQuotes();
     loadProductsFromApi();
     loadReviewsFromApi();
     document.getElementById("currentYear").textContent = new Date().getFullYear();
-(() => { 
+  </script>
 </body>
 </html>
