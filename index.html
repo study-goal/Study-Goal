@@ -462,25 +462,6 @@
       .review-track.scrolling { animation: none !important; }
       .review-marquee-shell { overflow-y: auto; }
     }
-    .sg-nav-pills{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin:12px auto 0;max-width:980px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14)}
-.sg-pill{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#f8fafc;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);cursor:pointer;white-space:nowrap}
-.sg-pill[data-view="ncert"]{border-color:#3b82f6;background:rgba(29,78,216,.22)}
-.sg-pill[data-view="mpboard"]{border-color:#06b6d4;background:rgba(14,116,144,.22)}
-.sg-pill[data-view="pyq"]{border-color:#f59e0b;background:rgba(180,83,9,.22)}
-.sg-pill[data-view="notes"]{border-color:#facc15;background:rgba(250,204,21,.18)}
-.sg-pill.active{outline:2px solid #facc15}
-#sg-dynamic-sections{max-width:980px;margin:12px auto 0;padding:0 16px}
-.sg-section{display:none;background:#0f172a;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;color:#f8fafc}
-.sg-section.active{display:block}
-.sg-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.sg-controls input,.sg-controls select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#131c33;color:#f8fafc}
-.sg-card{background:#131c33;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;margin-bottom:12px}
-.sg-opt{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f8fafc;cursor:pointer}
-.sg-opt.selected{border-color:#facc15;background:rgba(250,204,21,.16)}
-.sg-pyq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.sg-pyq-grid img{width:100%;height:220px;object-fit:cover;border-radius:8px;background:#020617}
-body{padding-bottom:110px}
-@media (max-width:640px){.sg-nav-pills{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}}
   </style>
 </head>
 <body>
@@ -511,45 +492,7 @@ body{padding-bottom:110px}
       <div class="hero-actions">
         <a class="btn btn-primary" href="#pdf-notes">Explore PDF Notes</a>
         <a class="btn btn-secondary" href="#student-reviews">Student Reviews</a>
-        <a class="btn btn-secondary" href="#contact-us">Contact Us</a>
-     <nav class="sg-nav-pills" aria-label="Study Sections">
-  <button class="sg-pill active" data-view="notes" type="button" onclick="sgSwitchView('notes')">PDF Notes</button>
-  <button class="sg-pill" data-view="ncert" type="button" onclick="sgSwitchView('ncert')">NCERT Quiz (6–12)</button>
-  <button class="sg-pill" data-view="mpboard" type="button" onclick="sgSwitchView('mpboard')">MP Board Quiz</button>
-  <button class="sg-pill" data-view="pyq" type="button" onclick="sgSwitchView('pyq')">Previous Papers</button>
-  <button class="sg-pill" data-view="notes" type="button" onclick="sgResetHome()">Home / Reset</button>
-</nav>
-
-<div id="sg-dynamic-sections">
-  <section id="sg-view-quiz" class="sg-section">
-    <h2 id="sg-quiz-title">NCERT Quiz</h2>
-    <div class="sg-controls">
-      <input id="sg-student-name" type="text" placeholder="अपना पूरा नाम लिखें *" maxlength="80" />
-      <select id="sg-class">
-        <option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option>
-        <option value="9">Class 9</option><option value="10">Class 10</option><option value="11">Class 11</option><option value="12">Class 12</option>
-      </select>
-      <select id="sg-subject"><option value="">सभी विषय</option></select>
-      <select id="sg-chapter"><option value="">सभी अध्याय</option></select>
-      <select id="sg-set-size"><option value="10">Set: 10 प्रश्न</option><option value="20">Set: 20 प्रश्न</option></select>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
-      <button type="button" onclick="sgStartQuiz()" style="padding:10px 18px;border-radius:12px;border:0;background:#facc15;color:#090d1a;font-weight:700;cursor:pointer">टेस्ट शुरू करें</button>
-      <span id="sg-quiz-status" style="color:#94a3b8;font-size:13px"></span>
-    </div>
-    <div id="sg-quiz-stage"></div>
-  </section>
-
-  <section id="sg-view-pyq" class="sg-section">
-    <h2>Previous Year Papers</h2>
-    <div class="sg-controls">
-      <select id="sg-pyq-class"><option value="">सभी कक्षाएँ</option></select>
-      <select id="sg-pyq-year"><option value="">सभी वर्ष</option></select>
-      <select id="sg-pyq-subject"><option value="">सभी विषय</option></select>
-    </div>
-    <div id="sg-pyq-stage" class="sg-pyq-grid"></div>
-  </section>
-</div> 
+        <a class="btn btn-secondary" href="#contact-us">Contact Us</a> 
       </div>
     </div>
   </header>
@@ -1300,139 +1243,6 @@ Note: For payment or download queries, please share your Registered Mobile Numbe
     loadProductsFromApi();
     loadReviewsFromApi();
     document.getElementById("currentYear").textContent = new Date().getFullYear();
-(() => {
-  const SG_API_URL = "https://script.google.com/macros/s/AKfycbynMc2nqz8NX6rIq76p6Wlht0lYvWF4y86ckydCTIaCS5783Mw8iznu8FpW0zLtQho7tA/exec
-";
-  let sgMode = "NCERT", sgPool = [], sgActive = [], sgIdx = 0, sgAns = {}, sgTimer = null, sgLeft = 0, sgTotal = 0, sgPyq = [];
-
-  window.sgSwitchView = async (view) => {
-    document.querySelectorAll(".sg-pill").forEach(p => p.classList.toggle("active", p.dataset.view === view));
-    document.getElementById("sg-view-quiz").classList.toggle("active", view === "ncert" || view === "mpboard");
-    document.getElementById("sg-view-pyq").classList.toggle("active", view === "pyq");
-    if (view === "ncert" || view === "mpboard") {
-      sgMode = view === "mpboard" ? "MP Board" : "NCERT";
-      document.getElementById("sg-quiz-title").textContent = sgMode + " Quiz";
-      await sgLoadClass(document.getElementById("sg-class").value);
-    }
-    if (view === "pyq" && !sgPyq.length) await sgLoadPyq();
-  };
-
-  window.sgResetHome = () => { clearInterval(sgTimer); sgSwitchView("notes"); window.scrollTo({top:0,behavior:"smooth"}); };
-
-  async function sgLoadClass(cls) {
-    const st = document.getElementById("sg-quiz-status");
-    st.textContent = "प्रश्न लोड हो रहे हैं...";
-    try {
-      const r = await fetch(`${SG_API_URL}?type=quiz&class=${encodeURIComponent(cls)}`);
-      sgPool = await r.json();
-      const subs = [...new Set(sgPool.map(q => q.subject).filter(Boolean))];
-      document.getElementById("sg-subject").innerHTML = `<option value="">सभी विषय</option>` + subs.map(s => `<option>${s}</option>`).join("");
-      document.getElementById("sg-chapter").innerHTML = `<option value="">सभी अध्याय</option>`;
-      st.textContent = sgPool.length ? `${sgPool.length} प्रश्न उपलब्ध` : "इस कक्षा में प्रश्न नहीं हैं";
-    } catch { st.textContent = "लोड नहीं हो सका"; }
-  }
-
-  document.getElementById("sg-class")?.addEventListener("change", e => sgLoadClass(e.target.value));
-  document.getElementById("sg-subject")?.addEventListener("change", e => {
-    const s = e.target.value;
-    const chaps = [...new Set(sgPool.filter(q => !s || q.subject === s).map(q => q.chapter).filter(Boolean))];
-    document.getElementById("sg-chapter").innerHTML = `<option value="">सभी अध्याय</option>` + chaps.map(c => `<option>${c}</option>`).join("");
-  });
-
-  window.sgStartQuiz = () => {
-    const name = document.getElementById("sg-student-name").value.trim();
-    if (!name) return alert("कृपया अपना नाम लिखें।");
-    const sub = document.getElementById("sg-subject").value;
-    const chap = document.getElementById("sg-chapter").value;
-    const size = Number(document.getElementById("sg-set-size").value) || 10;
-    let pool = sgPool.filter(q => (!sub || q.subject === sub) && (!chap || q.chapter === chap));
-    if (!pool.length) return alert("इस फ़िल्टर के लिए प्रश्न नहीं हैं।");
-    sgActive = [...pool].sort(() => Math.random() - 0.5).slice(0, size);
-    sgIdx = 0; sgAns = {}; sgTotal = sgActive.length * 60; sgLeft = sgTotal;
-    clearInterval(sgTimer);
-    sgTimer = setInterval(() => { sgLeft--; sgPaintTimer(); if (sgLeft <= 0) sgSubmit(); }, 1000);
-    sgRenderQ();
-  };
-
-  function sgPaintTimer() {
-    const el = document.getElementById("sg-timer");
-    if (el) el.textContent = `समय: ${String(Math.floor(sgLeft/60)).padStart(2,"0")}:${String(sgLeft%60).padStart(2,"0")}`;
-  }
-
-  function sgRenderQ() {
-    const q = sgActive[sgIdx], stage = document.getElementById("sg-quiz-stage");
-    stage.innerHTML = `<div class="sg-card"><div style="display:flex;justify-content:space-between;color:#facc15;font-size:13px;margin-bottom:8px"><span>प्रश्न ${sgIdx+1}/${sgActive.length}</span><span id="sg-timer"></span></div><h3 style="margin:0 0 12px"></h3><div id="sg-opts"></div><div style="display:flex;justify-content:space-between;margin-top:12px"><button type="button" id="sg-prev" class="sg-pill">पिछला</button><button type="button" id="sg-next" class="sg-pill" style="background:#facc15;color:#090d1a">${sgIdx===sgActive.length-1?"Submit Test":"अगला"}</button></div></div>`;
-    stage.querySelector("h3").textContent = q.question;
-    const opts = stage.querySelector("#sg-opts");
-    [["A",q.optA],["B",q.optB],["C",q.optC],["D",q.optD]].forEach(([k,v]) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "sg-opt" + (sgAns[sgIdx] === k ? " selected" : "");
-      b.textContent = `${k}. ${v}`;
-      b.onclick = () => { sgAns[sgIdx] = k; sgRenderQ(); };
-      opts.appendChild(b);
-    });
-    const prev = stage.querySelector("#sg-prev"); prev.disabled = sgIdx === 0;
-    prev.onclick = () => { sgIdx--; sgRenderQ(); };
-    stage.querySelector("#sg-next").onclick = () => { if (sgIdx === sgActive.length - 1) sgSubmit(); else { sgIdx++; sgRenderQ(); } };
-    sgPaintTimer();
-  }
-
-  function sgSubmit() {
-    clearInterval(sgTimer);
-    let score = 0;
-    sgActive.forEach((q, i) => { if (sgAns[i] === q.answer) score++; });
-    const name = document.getElementById("sg-student-name").value.trim();
-    fetch(SG_API_URL, {
-      method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "save_result", student_name: name, class: document.getElementById("sg-class").value,
-        subject: `${sgMode} - ${document.getElementById("sg-subject").value || "All"}`,
-        chapter: document.getElementById("sg-chapter").value || "All",
-        set_no: `${sgActive.length}Q`, score, total: sgActive.length, time_taken_sec: Math.max(0, sgTotal - sgLeft)
-      })
-    }).catch(() => {});
-    const stage = document.getElementById("sg-quiz-stage");
-    stage.innerHTML = `<div class="sg-card"><h3>${name} — स्कोर: ${score}/${sgActive.length}</h3><p style="color:#94a3b8">परिणाम Quiz_Results में भेजा गया।</p></div>`;
-    sgActive.forEach((q, i) => {
-      const ok = (sgAns[i] || "") === q.answer;
-      const d = document.createElement("div"); d.className = "sg-card";
-      d.innerHTML = `<div style="color:${ok?"#4ade80":"#f87171"}"></div><div style="font-size:13px;margin-top:4px"></div><div style="font-size:12px;color:#94a3b8;margin-top:4px"></div>`;
-      d.children[0].textContent = `${i+1}. ${q.question}`;
-      d.children[1].textContent = `आपका उत्तर: ${sgAns[i] || "—"} | सही उत्तर: ${q.answer}`;
-      d.children[2].textContent = q.explanation || "";
-      stage.appendChild(d);
-    });
-  }
-
-  async function sgLoadPyq() {
-    const st = document.getElementById("sg-pyq-stage"); st.textContent = "लोड हो रहा है...";
-    try {
-      const r = await fetch(`${SG_API_URL}?type=pyq`); sgPyq = await r.json();
-      const uniq = k => [...new Set(sgPyq.map(x => x[k]).filter(Boolean))];
-      const fill = (id, arr, lbl) => { const el = document.getElementById(id); el.innerHTML = `<option value="">${lbl}</option>` + arr.map(v => `<option>${v}</option>`).join(""); el.onchange = sgRenderPyq; };
-      fill("sg-pyq-class", uniq("class"), "सभी कक्षाएँ"); fill("sg-pyq-year", uniq("year"), "सभी वर्ष"); fill("sg-pyq-subject", uniq("subject"), "सभी विषय");
-      sgRenderPyq();
-    } catch { st.textContent = "लोड नहीं हो सका।"; }
-  }
-
-  function sgRenderPyq() {
-    const c = document.getElementById("sg-pyq-class").value, y = document.getElementById("sg-pyq-year").value, s = document.getElementById("sg-pyq-subject").value;
-    const st = document.getElementById("sg-pyq-stage"); st.innerHTML = "";
-    const list = sgPyq.filter(p => (!c || p.class === c) && (!y || p.year === y) && (!s || p.subject === s));
-    if (!list.length) { st.textContent = "कोई पेपर नहीं मिला।"; return; }
-    list.forEach(p => {
-      const card = document.createElement("div"); card.className = "sg-card";
-      card.innerHTML = `<strong>${p.class} | ${p.subject} (${p.year})</strong>`;
-      [["Quarterly",p.quarterly_img],["Half-Yearly",p.half_yearly_img],["Yearly",p.yearly_img]].forEach(([lbl,url]) => {
-        if (!url) return;
-        const t = document.createElement("div"); t.style.cssText = "font-size:12px;color:#facc15;margin-top:8px"; t.textContent = lbl;
-        const img = document.createElement("img"); img.src = url; img.loading = "lazy"; img.alt = lbl;
-        card.append(t, img);
-      });
-      st.appendChild(card);
-    });
-  }
-})();
-</script> 
+(() => { 
 </body>
 </html>
