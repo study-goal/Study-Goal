@@ -330,7 +330,12 @@
         </select>
         <select id="sgSubjectSelect"><option value="">सभी विषय</option></select>
         <select id="sgChapterSelect"><option value="">सभी अध्याय</option></select>
-        <select id="sgSetSize"><option value="10">Set: 10 प्रश्न</option><option value="20">Set: 20 प्रश्न</option></select>
+       <select id="sgSetSelect">
+  <option value="set1">Set 1 (1–10)</option>
+  <option value="set2">Set 2 (11–20)</option>
+  <option value="set3">Set 3 (21–30)</option>
+  <option value="rand10">Random 10</option>
+</select> 
       </div>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
         <button type="button" class="btn btn-primary btn-sm" onclick="sgStartQuiz()">टेस्ट शुरू करें</button>
