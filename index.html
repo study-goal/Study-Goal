@@ -614,24 +614,55 @@
         `<option value="">सभी अध्याय</option>` + chapters.map((c) => `<option>${c}</option>`).join("");
     });
 
-    window.sgStartQuiz = function () {
+    function sgGetFilteredPool() {
+      const sub = document.getElementById("sgSubjectSelect").value;
+      const chap = document.getElementById("sgChapterSelect").value;
+
+      let pool = sgQuizPool.filter(
+        (q) => (!sub || q.subject === sub) && (!chap || q.chapter === chap)
+      );
+
+      if (sgQuizMode === "MP Board") {
+        const mpPool = pool.filter((q) => /mp/i.test(q.mp_imp || ""));
+        if (mpPool.length > 0) pool = mpPool;
+      }
+      return pool;
+    }
+
+    function sgPickSetQuestions(pool, choice) {
+      const size = 10;
+      if (choice === "rand10") {
+        return [...pool].sort(() => Math.random() - 0.5).slice(0, size);
+      }
+      const setNum = choice === "set2" ? 2 : choice === "set3" ? 3 : 1;
+      const start = (setNum - 1) * size;
+      return pool.slice(start, start + size);
+    }
+
+    function sgFormatOption(q, key) {
+      if (!key) return "—";
+      const text = q["opt" + key];
+      return text ? `${key}. ${text}` : key;
+    }
+  window.sgStartQuiz = function () {
       const studentName = document.getElementById("sgStudentName").value.trim();
       if (!studentName) {
         alert("कृपया टेस्ट शुरू करने से पहले अपना नाम लिखें।");
         document.getElementById("sgStudentName").focus();
         return;
       }
-      const sub = document.getElementById("sgSubjectSelect").value;
-      const chap = document.getElementById("sgChapterSelect").value;
-      const setSize = Number(document.getElementById("sgSetSize").value) || 10;
-
-      let pool = sgQuizPool.filter((q) => (!sub || q.subject === sub) && (!chap || q.chapter === chap));
+      const choice = document.getElementById("sgSetSelect").value;
+      const pool = sgGetFilteredPool();
       if (pool.length === 0) {
         alert("चुने गए विषय/अध्याय के लिए अभी प्रश्न उपलब्ध नहीं हैं।");
         return;
       }
 
-      sgActiveQs = [...pool].sort(() => Math.random() - 0.5).slice(0, setSize);
+      sgActiveQs = sgPickSetQuestions(pool, choice);
+      if (sgActiveQs.length === 0) {
+        alert("इस सेट में प्रश्न उपलब्ध नहीं हैं। कृपया Set 1 या Random 10 चुनें।");
+        return;
+      }
       sgCurrentIdx = 0;
       sgAnswers = {};
       sgTotalSeconds = sgActiveQs.length * 60;
@@ -777,7 +808,7 @@ const optText = (q, key) => {
         qt.textContent = `${i + 1}. ${q.question}`;
         const ans = document.createElement("div");
         ans.style.cssText = "font-size:.88rem;margin-top:4px;";
-        ans.textContent = `Aapka uttar: ${optText(q, sgAnswers[i])} | Sahi uttar: ${optText(q, q.answer)}`;
+       ans.textContent = `आपका उत्तर: ${sgFormatOption(q, picked)} | सही उत्तर: ${sgFormatOption(q, q.answer)}`;
         const exp = document.createElement("div");
         exp.style.cssText = "font-size:.84rem;color:var(--muted);margin-top:4px;";
         exp.textContent = q.explanation || "";
